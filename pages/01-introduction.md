@@ -23,11 +23,9 @@ Pour le second sujet, nous allons explorer les différentes technologies de base
 Nous nous attarderons particulièrement sur les bases de données orientées documents, qui sont les plus utilisées dans le monde NoSQL.
 
 ---
-layout: image-right
-image: bit.ly_4friioT.svg
----
 
-# Plan du cours
+# Plan du cours
+
 1. Enjeux de la donnée en entreprise
 2. Gouvernance, qualité et sécurité de la donnée
 3. Différentes technologies pour différents usages
@@ -41,3 +39,17 @@ image: bit.ly_4friioT.svg
 
 ### <mdi-open-in-browser />[https://blog.touret.info/data-governance-nosql-course/](https://blog.touret.info/data-governance-nosql-course/)
 
+---
+layout: image-right
+image: /robert-tudor--8x6Ffud7Bk-unsplash.jpg
+--- 
+
+# Fil rouge du cours
+
+Nous adressons un cas d'utilisation fictif mais réaliste : la gestion des données d'un réseau de transport (métro/tramway) avec les différents flux de données associés :
+
+- Terminaux de validation : bus, tramway, métro.
+- Applications mobiles + portails client: achat de billets, suivi des horaires, gestion des abonnements et données personnelles. 
+- Capteurs IoT : suivi de l'état des infrastructures, détection des anomalies.
+- Systèmes de gestion : suivi des maintenance, analyse des performances, tableaux de bord.
+- Paiement et facturation. 
