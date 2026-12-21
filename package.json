@@ -5,6 +5,7 @@
   "scripts": {
     "build": "slidev build",
     "dev": "slidev --open",
+    "build_prod": "slidev build --base=/data-governance-nosql-course/",
     "export": "slidev export"
   },
   "dependencies": {

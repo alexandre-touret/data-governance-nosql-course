@@ -39,5 +39,5 @@ image: bit.ly_4friioT.svg
 
 # Comment accéder aux cours ?
 
-### <mdi-open-in-browser />[https://blog.touret.info/gouvernance-donnee-nosql-course/](https://blog.touret.info/gouvernance-donnee-nosql-course/)
+### <mdi-open-in-browser />[https://blog.touret.info/data-governance-nosql-course/](https://blog.touret.info/data-governance-nosql-course/)
 
