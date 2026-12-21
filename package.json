@@ -1,0 +1,25 @@
+{
+  "name": "gouvernance-de-la-donnee-nosql",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "slidev build",
+    "dev": "slidev --open",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.5.2",
+    "@slidev/theme-default": "latest",
+    "@slidev/theme-seriph": "latest",
+    "slidev-addon-citations": "^0.0.13",
+    "vue": "^3.5.33"
+  },
+  "devDependencies": {
+    "@iconify-json/carbon": "^1.1.36",
+    "@iconify-json/logos": "^1.1.43",
+    "@iconify-json/mdi": "^1.1.67",
+    "@mdi/font": "^7.4.47",
+    "@slidev/addon-comark": "^53.5.1",
+    "playwright-chromium": "^1.45.1"
+  }
+}
