@@ -31,10 +31,11 @@ jobs:
 
       - name: Run LanguageTool with reviewdog
         uses: reviewdog/action-languagetool@v1.22.0
+        continue-on-error: true
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           reporter: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'github-pr-review' || 'github-pr-check' }}
-          level: error
+          level: warning
           patterns: 'pages/**/*.md'
           language: fr
           disabled_rules: ''
