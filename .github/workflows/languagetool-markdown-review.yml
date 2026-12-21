@@ -1,0 +1,41 @@
+name: Review Markdown with LanguageTool
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - 'pages/**/*.md'
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  proofread:
+    name: LanguageTool French proofreading
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout the pull request
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run LanguageTool with reviewdog
+        uses: reviewdog/action-languagetool@v1.22.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          reporter: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'github-pr-review' || 'github-pr-check' }}
+          level: error
+          patterns: 'pages/**/*.md'
+          language: fr
+          disabled_rules: ''
+          disabled_categories: ''

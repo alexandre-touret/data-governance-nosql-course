@@ -4,7 +4,7 @@ layout: intro
 
 # Alexandre Touret
 
-## Architecte logiciel à magellan
+## Architecte à Magellan
 
 ### <mdi-open-in-browser /> https://blog.touret.info
 ### <mdi-github /> https://github.com/alexandre-touret/
@@ -14,23 +14,30 @@ layout: intro
 
 # Introduction
 
-Ce cours vise à introduire les concepts fondamentaux des processus métier. Au-delà de leur simple définition, nous explorerons comment ces processus s'intègrent dans une démarche d'urbanisation du système d'information, permettant ainsi de mieux maîtriser et piloter ses évolutions.
 
-Les points abordés seront :
+Ce cours vise à introduire deux sujets : la gouvernance de la donnée et les bases de données NoSQL.
 
-* Rappels sur le système d'information
-* Comment est défini et cartographié le système d'information
-* Les étapes de création d'un logiciel
-* Les processus métier
-* La cartographie des processus
-* Les flux
+Pour le premier sujet, nous allons aborder les enjeux de la gouvernance de la donnée, ainsi que les notions de qualité et de sécurité des données.
+
+Pour le second sujet, nous allons explorer les différentes technologies de bases de données NoSQL et leurs usages. Nous ferons une comparaison avec les bases de données relationnelles, et nous verrons comment choisir la bonne technologie pour un cas d'utilisation donné.
+Nous nous attarderons particulièrement sur les bases de données orientées documents, qui sont les plus utilisées dans le monde NoSQL.
 
 ---
 layout: image-right
 image: bit.ly_4friioT.svg
 ---
 
+# Plan du cours
+1. Enjeux de la donnée en entreprise
+2. Gouvernance, qualité et sécurité de la donnée
+3. Différentes technologies pour différents usages
+4. Bases de données NoSQL
+5. Conclusion
+6. Bibliographie
+
+---
+
 # Comment accéder aux cours ?
 
-### <mdi-open-in-browser />[https://blog.touret.info/gouvernance-donnee-nosql/](https://blog.touret.info/gouvernance-donnee-nosql/)
+### <mdi-open-in-browser />[https://blog.touret.info/gouvernance-donnee-nosql-course/](https://blog.touret.info/gouvernance-donnee-nosql-course/)
 
