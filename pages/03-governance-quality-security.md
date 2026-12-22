@@ -6,6 +6,8 @@
 
        . Comment rend-on une donnée « propre » ?
 
+       parler de référentiel
+
    - Cadre légal, sécurité
 
        . RGPD, AI Act, souveraineté
