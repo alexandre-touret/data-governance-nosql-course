@@ -29,14 +29,22 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Get changed markdown files
+        id: changed-files
+        shell: bash
+        run: |
+          files=$(git diff --name-only --diff-filter=ACMR "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" -- 'pages/**/*.md' | tr '\n' ' ' | sed 's/[[:space:]]*$//')
+          echo "files=${files}" >> "$GITHUB_OUTPUT"
+
       - name: Run LanguageTool with reviewdog
+        if: steps.changed-files.outputs.files != ''
         uses: reviewdog/action-languagetool@v1.22.0
         continue-on-error: true
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           reporter: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'github-pr-review' || 'github-pr-check' }}
           level: warning
-          patterns: 'pages/**/*.md'
+          patterns: ${{ steps.changed-files.outputs.files }}
           language: fr
           disabled_rules: ''
           disabled_categories: ''
