@@ -6,6 +6,8 @@ layout: intro
 
 ## Architecte à Magellan
 
+<br/>
+
 ### <mdi-open-in-browser /> https://blog.touret.info
 ### <mdi-github /> https://github.com/alexandre-touret/
 ### <mdi-linkedin/> https://www.linkedin.com/in/atouret/
