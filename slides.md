@@ -33,9 +33,9 @@ addons:
 - slidev-addon-citations
 ---
 
-# Welcome to Slidev
+# Gouvernance de la donnée et bases de données NoSQL
 
-Presentation slides for developers
+Module de formation sur la gouvernance de la donnée et les bases de données NoSQL.
 
 <div @click="$slidev.nav.next" class="mt-12 py-1" hover:bg="white op-10">
   Press Space for next page <carbon:arrow-right />
@@ -45,7 +45,7 @@ Presentation slides for developers
   <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="slidev-icon-btn">
     <carbon:edit />
   </button>
-  <a href="https://github.com/slidevjs/slidev" target="_blank" class="slidev-icon-btn">
+  <a href="https://github.com/alexandre-touret/data-governance-nosql" target="_blank" class="slidev-icon-btn">
     <carbon:logo-github />
   </a>
 </div>
@@ -77,8 +77,6 @@ src: ./pages/04-different-technologies-for-different-uses.md
 ---
 src: ./pages/05-nosql.md
 ---
-
-
 
 ---
 src: ./pages/99-bibliography.md
