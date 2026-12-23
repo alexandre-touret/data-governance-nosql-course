@@ -39,6 +39,8 @@ Nous nous attarderons particulièrement sur les bases de données orientées doc
 
 # Comment accéder aux cours ?
 
+<br/>
+
 ### <mdi-open-in-browser />[https://blog.touret.info/data-governance-nosql-course/](https://blog.touret.info/data-governance-nosql-course/)
 
 ---

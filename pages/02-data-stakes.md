@@ -26,7 +26,7 @@ image: /construction-project-monitoring.webp
 | Revenu | <v-click> Lutter contre la fraude à la validation </v-click>|
 | Expérience client | <v-click> Prévision d'affluence et alertes dans l'app </v-click>|
 | Risque | <v-click> Fuite de données, amende RGPD </v-click>|
-| Maintenance | <v-click> Analyser et prédir les pannes </v-click>|
+| Maintenance | <v-click> Analyser et prédire les pannes </v-click>|
 
 ---
 
@@ -69,6 +69,7 @@ Source : [France Num - Guide sur la gestion, le traitement et l'analyse des donn
 ---
 
 ## Deux types de données utilisées par une société de transport : donnée métier / donnée technique
+
 || **Donnée métier** | **Donnée technique** |
 |---|---|---|
 **Exemples**|  Client, abonnement, paiement, ligne, tarif | Logs applicatifs, métriques, traces, événements capteurs |
@@ -79,103 +80,65 @@ Source : [France Num - Guide sur la gestion, le traitement et l'analyse des donn
 Attention : une donnée technique devient métier quand elle est exploitée (ex. log de validation). Ne pas opposer de manière rigide.
 
 ---
-
-
-
-## Quid de l'IA ?
-
-## Cycle de vie de la donnée
-
+layout : image-right
+image: /schema-des-donnees-structuree-vs-non-structurees-zoom.jpg
+backgroundSize: contain
 ---
 
+## Données structurées, semi-structurées, non structurées
 
-<!--
-A trier
-
-Exemple de donnée structurée
-https://transport.data.gouv.fr/datasets/fil-bleu-syndicat-des-mobilites-gtfs-gtfs-rt
-
-https://www.francenum.gouv.fr/guides-et-conseils/pilotage-de-lentreprise/gestion-traitement-et-analyse-des-donnees/entreprises
-
-
-# 1. ENJEUX DE LA DONNÃ‰E (20 min)
-
-## Slide 4 â€” Pourquoi la donnée est-elle stratégique ?
-- Décider (pilotage, prévision)
-- Optimiser (processus, coÃ»ts, maintenance)
-- Créer de nouveaux services (info voyageurs temps réel)
-- Alimenter l'IA et l'analyse prédictive
-
-**Visuel** : 4 icÃ´nes autour d'une donnée centrale.
-**Notes** : Â« La donnée n'a de valeur que si on lui fait confiance et qu'on peut la retrouver. Â»
-
-## Slide 5 â€” Les enjeux métiers (exemples TransCité)
-| Enjeu | Exemple |
-|---|---|
-| Performance | Ajuster les fréquences selon la fréquentation |
-| Revenu | Lutter contre la fraude Ã  la validation |
-| Expérience client | Prévision d'affluence dans l'app |
-| Risque | Fuite de données de paiement, amende RGPD |
-| Maintenance | Prédire les pannes de portiques |
-
-**Visuel** : tableau avec une icÃ´ne par ligne.
-**Notes** : Faire trouver aux étudiants les enjeux avant d'afficher la colonne de droite.
-
-## Slide 6 â€” Deux grandes familles : donnée métier / donnée technique
-| Donnée métier | Donnée technique |
-|---|---|
-| Client, abonnement, paiement, ligne, tarif | Logs applicatifs, métriques, traces, événements capteurs |
-| Porteur : un métier | Porteur : IT / exploitation |
-| Durée de vie longue | Volumétrie élevée, durée courte |
-| Souvent relationnelle | Souvent semi-structurée / séries temporelles |
-
-**Visuel** : deux colonnes avec exemples de TransCité.
-**Notes** : Une donnée technique devient métier quand elle est exploitée (ex. log de validation â†’ fréquentation). Ne pas opposer de manière rigide.
-
-## Slide 7 â€” Structurée, semi-structurée, non structurée
 - **Structurée** : tables (abonnements)
 - **Semi-structurée** : JSON (événements de validation), XML
 - **Non structurée** : images caméras, PDF, e-mails
 
-â†’ Le type de donnée influence le **choix de stockage** (on y revient en partie 3).
+Le type de donnée (et le coût) influence le **choix de stockage** 
 
-**Visuel** : trois exemples cÃ´te Ã  cÃ´te (table, JSON, photo).
+---
+layout: two-cols
+---
 
-## Slide 8 â€” Ã€ quoi veut-on arriver ?
-> **Â« Plus une donnée est propre, mieux c'est Â»**
+## A quoi veut-on arriver ?
+
+::left::
+
+> **Plus une donnée est propre, mieux c'est**
 
 - Données **fiables** (on peut s'y fier)
 - **Accessibles** (trouvables, documentées)
 - **Sécurisées** et **conformes**
 - **Valorisées** (reporting, analytique, IA)
 
-*Attention Ã  la nuance* : Â« propre Â» ne veut pas dire Â« parfaite Â» â†’ **adaptée Ã  l'usage** (fit for purpose).
+::right::
 
-**Visuel** : pyramide Fiable â†’ Accessible â†’ Sécurisée â†’ Valorisée.
-**Notes** : Un coÃ»t de nettoyage existe : on investit lÃ  oÃ¹ l'usage le justifie.
+## Exemples 
 
-## Slide 9 â€” Quid de l'IA ?
-- L'IA amplifie la qualitéâ€¦ **et** la mauvaise qualité (*garbage in, garbage out*)
-- Biais, données d'entraÃ®nement non représentatives
-- TraÃ§abilité : d'oÃ¹ viennent les données d'entraÃ®nement ?
-- Encadrement légal : **AI Act** (voir partie 2)
+- Données fiables : un flux de validation correctement horodaté et géolocalisé
+- Données accessibles : un catalogue de données avec métadonnées et dictionnaire de données
+- Données sécurisées et conformes : chiffrement des données sensibles, anonymisation des données personnelles
+- Données valorisées : un tableau de bord de suivi de fréquentation et d'affluence, un modèle prédictif d'affluence
+
+La qualité des données est un investissement : on investit là où l'usage le justifie. Cela permet de créer de la valeur pour l'entreprise et ses clients en facilitant la création de services.
+
+---
+
+## Quid de l'IA ?
+
+ - L'IA amplifie la qualitéâ€¦ **et** la mauvaise qualité 
+- Biais, données d'entraînement non représentatives
+- Traçabilité : d'où viennent les données d'entraînement ?
+- Encadrement légal : **AI Act** 
 - L'IA est aussi un outil pour la gouvernance : classification, détection d'anomalies, catalogage automatique
 
-**Visuel** : schéma Â« données â†’ modèle â†’ décision Â», avec un point d'alerte sur chaque flèche.
-**Notes** : Exemple TransCité : un modèle de prévision d'affluence entraÃ®né sur des données de période COVID donne des prévisions fausses.
+Exemple de mauvaise qualité : un modèle de prévision d'affluence entraîné sur des données de période COVID donne des prévisions fausses.
 
-## Slide 10 â€” Le cycle de vie de la donnée
-Collecte â†’ Transformation â†’ Stockage â†’ Exploitation â†’ Archivage â†’ Suppression
+<!-- TODO ajouter analyse des erreurs des valideurs -->
 
-| Ã‰tape | Risque principal |
-|---|---|
-| Collecte | Données incomplètes, collecte excessive |
-| Transformation | Altération, erreurs de règles |
-| Stockage | Perte, fuite |
-| Exploitation | Mauvaise interprétation, accès abusif |
-| Archivage | Conservation excessive |
-| Suppression | Non-conformité (RGPD : droit Ã  l'effacement) |
+---
+layout: image 
+---
 
-**Visuel** : frise horizontale, avec un risque sous chaque étape.
-**Notes** : Ce cycle est le **fil conducteur de tout le cours** : on retrouvera chaque étape dans la gouvernance, puis dans les pipelines.
--->
+## Cycle de vie de la donnée
+
+![Cycle Vie Donnée](/cycle_vie_donnee.jpeg)
+
+---
