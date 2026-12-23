@@ -1,3 +1,12 @@
+---
+layout: section
+---
+
+# Gouvernance, qualité et sécurité
+
+---
+
+<!--
 - Qui fait quoi dans une entreprise ? Data steward, Engineer, DPO
 
    - Qualité et observabilité
@@ -175,3 +184,5 @@ Principe commun : **moindre privilÃ¨ge**.
 
 **Visuel** : la frise du cycle de vie (slide 10) enrichie.
 **Question de transition** : Â« OÃ¹ stocke-t-on tout cela ? Â» â†’ partie 3.
+
+-->

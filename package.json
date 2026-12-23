@@ -6,7 +6,8 @@
     "build": "slidev build",
     "dev": "slidev --open",
     "build_prod": "slidev build --base=/data-governance-nosql-course/",
-    "export": "slidev export"
+    "export": "slidev export",
+    "postinstall": "node scripts/patch-citations-addon.mjs"
   },
   "dependencies": {
     "@slidev/cli": "^53.5.2",
