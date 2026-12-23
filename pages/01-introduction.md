@@ -1,6 +1,6 @@
 ---
 layout: intro
---- 
+---
 
 # Alexandre Touret
 
@@ -10,7 +10,7 @@ layout: intro
 
 ### <mdi-open-in-browser /> https://blog.touret.info
 ### <mdi-github /> https://github.com/alexandre-touret/
-### <mdi-linkedin/> https://www.linkedin.com/in/atouret/
+### <mdi-linkedin /> https://www.linkedin.com/in/atouret/
 
 ---
 
@@ -37,23 +37,23 @@ Nous nous attarderons particulièrement sur les bases de données orientées doc
 
 ---
 
-# Comment accéder aux cours ?
+# Comment accéder au cours ?
 
 <br/>
 
-### <mdi-open-in-browser />[https://blog.touret.info/data-governance-nosql-course/](https://blog.touret.info/data-governance-nosql-course/)
+### <mdi-open-in-browser /> [https://blog.touret.info/data-governance-nosql-course/](https://blog.touret.info/data-governance-nosql-course/)
 
 ---
 layout: image-right
 image: /robert-tudor--8x6Ffud7Bk-unsplash.jpg
---- 
+---
 
 # Fil rouge du cours
 
 Nous adressons un cas d'utilisation fictif mais réaliste : la gestion des données d'un réseau de transport (métro/tramway) avec les différents flux de données associés :
 
 - Terminaux de validation : bus, tramway, métro.
-- Applications mobiles + portails client: achat de billets, suivi des horaires, gestion des abonnements et données personnelles. 
+- Applications mobiles + portails clients : achat de billets, suivi des horaires, gestion des abonnements et données personnelles.
 - Capteurs IoT : suivi de l'état des infrastructures, détection des anomalies.
-- Systèmes de gestion : suivi des maintenance, analyse des performances, tableaux de bord.
-- Paiement et facturation. 
+- Systèmes de gestion : suivi de la maintenance, analyse des performances, tableaux de bord.
+- Paiement et facturation.
