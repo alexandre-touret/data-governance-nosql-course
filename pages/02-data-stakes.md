@@ -41,7 +41,7 @@ image: /construction-project-monitoring.webp
 
 ---
 
-## Exemple avec [France Num : un portail pour aider les entreprises à exploiter leurs données](@FranceNum)
+## Exemple avec France Num : un portail pour aider les entreprises à exploiter leurs données[@FranceNum]
 
 ### Bénéfices d'une entreprise pilotée par la donnée
 

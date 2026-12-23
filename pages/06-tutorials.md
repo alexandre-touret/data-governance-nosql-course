@@ -1,4 +1,10 @@
-TRAVAUX DIRIGÉS
+---
+layout: section
+---
+
+# TRAVAUX DIRIGÉS
+
+---
 
 Exercice 1 — Choix d'architecture et arbitrage SQL/NoSQL
 
