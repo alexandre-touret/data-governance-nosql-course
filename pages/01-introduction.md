@@ -16,7 +16,6 @@ layout: intro
 
 # Introduction
 
-
 Ce cours vise à introduire deux sujets : la gouvernance de la donnée et les bases de données NoSQL.
 
 Pour le premier sujet, nous allons aborder les enjeux de la gouvernance de la donnée, ainsi que les notions de qualité et de sécurité des données.

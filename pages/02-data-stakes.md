@@ -141,4 +141,3 @@ layout: image
 
 ![Cycle Vie Donnée](/cycle_vie_donnee.jpeg)
 
----
