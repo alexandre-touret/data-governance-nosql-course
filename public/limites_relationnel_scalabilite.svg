@@ -62,18 +62,19 @@
 
   <!-- Bottom Comparison Cards -->
   <g filter="url(#shadow)">
-    <rect x="55" y="676" width="332" height="125" rx="12" fill="#FFFFFF"/>
-    <path d="M 55 686 Q 55 676 65 676 L 377 676 Q 387 676 387 686 L 387 692 L 55 692 Z" fill="#0F2537"/>
-    <text x="221" y="726" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Scale-up (Relationnel)</text>
-    <text x="221" y="754" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Simple à opérer au départ,</text>
-    <text x="221" y="776" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">coût exponentiel à grande échelle</text>
+    <rect x="55" y="672" width="332" height="136" rx="12" fill="#FFFFFF"/>
+    <path d="M 55 682 Q 55 672 65 672 L 377 672 Q 387 672 387 682 L 387 688 L 55 688 Z" fill="#0F2537"/>
+    <text x="221" y="718" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Scale-up (Relationnel)</text>
+    <text x="221" y="745" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Simple à opérer au départ,</text>
+    <text x="221" y="766" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">coût exponentiel à grande échelle</text>
+    <text x="221" y="788" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#0F2537">(supérieure à 1 To)</text>
   </g>
 
   <g filter="url(#shadow)">
-    <rect x="413" y="676" width="332" height="125" rx="12" fill="#FFFFFF"/>
-    <path d="M 413 686 Q 413 676 423 676 L 735 676 Q 745 676 745 686 L 745 692 L 413 692 Z" fill="#0E7C7B"/>
-    <text x="579" y="726" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0E7C7B">Scale-out (NoSQL)</text>
-    <text x="579" y="754" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Répartition sur plusieurs machines,</text>
-    <text x="579" y="776" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">adapté aux forts volumes et flux</text>
+    <rect x="413" y="672" width="332" height="136" rx="12" fill="#FFFFFF"/>
+    <path d="M 413 682 Q 413 672 423 672 L 735 672 Q 745 672 745 682 L 745 688 L 413 688 Z" fill="#0E7C7B"/>
+    <text x="579" y="718" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0E7C7B">Scale-out (NoSQL)</text>
+    <text x="579" y="750" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Répartition sur plusieurs machines,</text>
+    <text x="579" y="773" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">adapté aux forts volumes et flux</text>
   </g>
 </svg>
