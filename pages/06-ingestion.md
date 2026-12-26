@@ -1,56 +1,102 @@
-## Slide 34 â€” Ingestion et pipelines de donnÃ©es
-```
-Sources â†’ Ingestion â†’ Transformation â†’ Stockage â†’ Consommation
-```
-- **Batch** (fichiers, requÃªtes planifiÃ©es) ou **streaming** (flux d'Ã©vÃ©nements)
-- ContrÃ´les qualitÃ© **intÃ©grÃ©s au pipeline** (rejets, quarantaine, alertes)
-- TraÃ§abilitÃ© de bout en bout (lineage)
+---
+layout: section
+---
 
-**Visuel** : schÃ©ma en 5 blocs.
+# Ingestion et pipelines de données
 
-## Slide 35 â€” ETL vs ELT
-| | **ETL** | **ELT** |
+---
+layout: image-right
+image: /ingestion_pipeline_5_blocs.svg
+backgroundSize: contain
+class: "text-sm leading-snug [&_li]:my-1 [&_p]:my-2 [&_blockquote]:mt-2"
+---
+
+## Ingestion et pipelines de données
+
+Un pipeline achemine et fiabilise la donnée en cinq étapes : **Sources → Ingestion → Transformation → Stockage → Consommation**.
+
+- **Modes de collecte** : par lots planifiés (*batch*, fichiers ou requêtes) ou en continu (*streaming*, flux d'événements)
+- **Qualité intégrée** : contrôles dès l'entrée avec **rejets**, mise en **quarantaine** et **alertes**
+- **Traçabilité (*lineage*)** : suivi de bout en bout de l'origine, des traitements et des usages
+
+> Un pipeline industriel ne déplace pas seulement la donnée : il la **filtre, la documente et la protège**.
+
+<!--
+Faire le lien avec la gouvernance abordée précédemment : intégrer les contrôles qualité directement dans le pipeline évite de propager des anomalies vers les tableaux de bord ou les modèles d'IA, où leur détection et leur correction coûtent beaucoup plus cher.
+-->
+
+---
+layout: image-right
+image: /ingestion_etl_vs_elt.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_td]:py-1.5 [&_th]:py-1.5 [&_p]:my-1.5 [&_blockquote]:mt-2"
+---
+
+## ETL vs ELT
+
+Le choix entre **ETL** et **ELT** dépend du lieu d'exécution des transformations et des capacités de la cible :
+
+| **Critère** | **ETL** | **ELT** |
 |---|---|---|
-| Ordre | Extract â†’ **Transform** â†’ Load | Extract â†’ **Load** â†’ Transform |
-| Transformation | Avant le stockage, outil dÃ©diÃ© | Dans la plateforme cible |
-| Atout | DonnÃ©es propres dÃ¨s l'entrÃ©e, moins de volume stockÃ© | FlexibilitÃ©, donnÃ©es brutes conservÃ©es |
-| Risque | Rigide, goulot d'Ã©tranglement | Stocke tout (coÃ»t, conformitÃ©) |
-| Contexte | EntrepÃ´ts classiques | Cloud, data lake |
+| **Ordre** | *Extract* → ***Transform*** → *Load* | *Extract* → ***Load*** → *Transform* |
+| **Transformation** | Avant le stockage, via un outil dédié | Directement dans la plateforme cible |
+| **Atout** | Données propres dès l'entrée, volume réduit | Flexibilité, conservation des données brutes |
+| **Risque** | Chaîne rigide, goulot d'étranglement | Stockage massif (coûts, conformité RGPD) |
+| **Contexte** | Entrepôts relationnels classiques | Plateformes *cloud*, *data lake* |
 
-**Visuel** : deux flux parallÃ¨les.
-**Notes** : Du point de vue gouvernance : ELT = donnÃ©es brutes (parfois personnelles) stockÃ©es â†’ classification et accÃ¨s Ã  traiter dÃ¨s l'arrivÃ©e.
+> En **ELT**, les données brutes (parfois personnelles) sont stockées immédiatement : classification et contrôle d'accès s'imposent dès l'arrivée.
 
-## Slide 36 â€” Data lake
-- Stockage **brut**, Ã  grande Ã©chelle, **tous formats** (S3, Azure Data Lakeâ€¦)
-- SchÃ©ma **Ã  la lecture** (*schema-on-read*)
-- Organisation en couches :
+<!--
+Du point de vue de la gouvernance, l'approche ELT implique que des données brutes — potentiellement personnelles ou sensibles — atterrissent telles quelles sur le stockage. La classification, le chiffrement et le cloisonnement des accès doivent donc être appliqués dès l'arrivée dans la zone brute.
+-->
 
-| Couche | Contenu |
+---
+layout: image-right
+image: /ingestion_datalake_medallion.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_td]:py-1.5 [&_th]:py-1.5 [&_li]:my-0.5 [&_p]:my-1.5 [&_blockquote]:mt-2"
+---
+
+## Le *data lake*
+
+Le *data lake* stocke à grande échelle des données brutes hétérogènes sur du **stockage objet** (Amazon S3, Azure Data Lake Storage, MinIO) :
+
+- **Tous formats** : fichiers JSON, CSV, Parquet, journaux techniques ou images conservés à coût maîtrisé
+- **Schéma à la lecture (*schema-on-read*)** : la structure est appliquée lors de l'exploitation et non à l'écriture
+- **Organisation en couches** (architecture médaillon) :
+
+| **Couche** | **Contenu** |
 |---|---|
-| **Bronze** | Brut, tel que reÃ§u |
-| **Silver** | NettoyÃ©, standardisÃ© |
-| **Gold** | AgrÃ©gÃ©, prÃªt pour usage mÃ©tier |
+| **Bronze** | Données **brutes**, conservées telles que reçues |
+| **Silver** | Données **nettoyées**, filtrées et standardisées |
+| **Gold** | Données **agrégées**, prêtes pour l'usage métier |
 
-âš ï¸ Sans gouvernance : **data swamp** (marÃ©cage de donnÃ©es).
+> **Mise en garde** : sans gouvernance (catalogue, propriétaires, rétention), un *data lake* dérive en ***data swamp*** (marécage de données inexploitable).
 
-**Visuel** : trois bassins bronze/silver/gold.
+<!--
+Rappeler le piège classique vu au chapitre précédent : le faible coût du stockage objet incite à tout déverser sans documentation. Sans catalogage ni règles de cycle de vie, la donnée devient introuvable, non fiable et risquée au regard du RGPD.
+-->
 
-## Slide 37 â€” Exemple : ingestion des terminaux de transport en commun
-```
+---
+layout: image-right
+image: /ingestion_exemple_terminaux.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_h2]:text-2xl [&_h2]:leading-tight [&_h2]:mb-2 [&_p]:my-1.5 [&_ol]:my-1 [&_ul]:my-1 [&_li]:my-0.5"
+---
 
+## Exemple : ingestion des terminaux de transport en commun
 
+Sur un réseau de bus et de tramway, les validations suivent une chaîne d'ingestion découplée :
 
-## Slide 37 â€” Exemple : ingestion des terminaux de transport en commun
-```
-Terminaux â”€â–º Kafka (topic "validations") â”€â–º ContrÃ´les qualitÃ© â”€â”¬â”€â–º Data lake brut (bronze)
- (bus, tram)     (flux d'Ã©vÃ©nements)       (schÃ©ma, doublons)  â”œâ”€â–º MongoDB (historique rÃ©cent, API)
-                                                                â””â”€â–º EntrepÃ´t / PostgreSQL (reporting)
-                                                  rejets â”€â–º quarantaine + alerte au steward
-```
-Points d'attention :
-- Terminaux hors ligne â†’ **arrivÃ©e tardive**, doublons â†’ **idempotence**
-- Pseudonymisation **dÃ¨s l'ingestion**
-- Volume : ordre de grandeur de plusieurs millions d'Ã©vÃ©nements/jour
+1. **Collecte en continu** : les terminaux publient leurs événements vers **Kafka** (*topic* `validations`) qui absorbe les pics de flux
+2. **Contrôles qualité** : validation du schéma et des doublons ; les rejets partent en **quarantaine** avec alerte au *steward*
+3. **Distribution ciblée** : ***data lake* Bronze** (brut), **MongoDB** (historique récent et API) et **PostgreSQL / entrepôt** (*reporting*)
 
-**Visuel** : schÃ©ma dÃ©taillÃ© Ã  animer Ã©tape par Ã©tape.
-**Notes** : Kafka n'est pas dÃ©taillÃ© ici ; on le prÃ©sente comme tampon de flux. Faire le lien avec chaque Ã©tape du cycle de vie (slide 10).
+**Points d'attention** :
+- **Mode hors ligne** : arrivées tardives et doublons imposent l'**idempotence**
+- **Protection RGPD** : **pseudonymisation** appliquée dès l'ingestion
+- **Volumétrie** : ordre de grandeur de plusieurs millions d'événements par jour
+
+<!--
+Kafka n'est pas détaillé dans ce cours : le présenter simplement comme un tampon de flux résilient qui découple les équipements embarqués des bases cibles. Relier cet exemple complet à chaque étape du cycle de vie de la donnée (chapitre 2) et aux technologies choisies par usage (chapitres 4 et 5).
+-->

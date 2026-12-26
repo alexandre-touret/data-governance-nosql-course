@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="46" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#0F2537">Ingestion des validations d'un réseau de transport</text>
+  <text x="400" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Plusieurs millions d'événements par jour • Collecte continue et distribution polyglotte</text>
+
+  <!-- Stage 1: Terminaux -->
+  <g filter="url(#shadow)">
+    <rect x="145" y="94" width="510" height="84" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="145" y="94" width="10" height="84" rx="4" fill="#4A6B82"/>
+    <text x="405" y="130" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Terminaux embarqués (bus, tramway)</text>
+    <text x="405" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Événements JSON • Mode hors ligne et arrivées tardives possibles</text>
+  </g>
+
+  <line x1="400" y1="178" x2="400" y2="212" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Kafka -->
+  <g filter="url(#shadow)">
+    <rect x="145" y="218" width="510" height="84" rx="12" fill="#0F2537"/>
+    <text x="400" y="254" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Kafka — Topic « validations »</text>
+    <text x="400" y="280" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CBD5E1">Tampon de flux d'événements • Découplage et absorption des pointes</text>
+  </g>
+
+  <line x1="300" y1="302" x2="300" y2="338" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: Contrôles qualité + Quarantaine -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="344" width="440" height="116" rx="12" fill="#0E7C7B"/>
+    <text x="70" y="378" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">Contrôles qualité et protection</text>
+    <text x="70" y="406" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CCFBF1">• Validation du schéma et déduplication (idempotence)</text>
+    <text x="70" y="432" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#FFFFFF">• Pseudonymisation de l'identifiant dès l'ingestion</text>
+  </g>
+
+  <!-- Rejection branch -->
+  <line x1="485" y1="402" x2="540" y2="402" stroke="#EF4444" stroke-width="3" marker-end="url(#arrow-red)"/>
+  <text x="512" y="391" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#DC2626">Rejets</text>
+
+  <g filter="url(#shadow)">
+    <rect x="548" y="344" width="217" height="116" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <rect x="548" y="344" width="217" height="8" rx="4" fill="#EF4444"/>
+    <circle cx="580" cy="382" r="15" fill="#FEE2E2"/>
+    <text x="580" y="388" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="800" fill="#DC2626">!</text>
+    <text x="604" y="388" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Quarantaine</text>
+    <text x="566" y="416" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">Isolation des anomalies</text>
+    <text x="566" y="438" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#B91C1C">+ Alerte Data Steward</text>
+  </g>
+
+  <!-- Fan-out Bus to 3 Storage Targets -->
+  <path d="M 265 460 L 265 492 M 145 492 L 655 492" fill="none" stroke="#4A6B82" stroke-width="3"/>
+  <line x1="145" y1="492" x2="145" y2="524" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="400" y1="492" x2="400" y2="524" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="655" y1="492" x2="655" y2="524" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Target 1: Data Lake Bronze -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="530" width="220" height="168" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 35 542 Q 35 530 47 530 L 243 530 Q 255 530 255 542 L 255 576 L 35 576 Z" fill="#4A6B82"/>
+    <text x="145" y="559" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Data Lake (Bronze)</text>
+    <text x="145" y="606" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F2537">Stockage objet brut</text>
+    <text x="145" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">Conservation longue</text>
+    <text x="145" y="649" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">durée et rejeu</text>
+    <rect x="65" y="663" width="160" height="24" rx="12" fill="#E2E8F0"/>
+    <text x="145" y="680" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#334155">Archives et IA</text>
+  </g>
+
+  <!-- Target 2: MongoDB -->
+  <g filter="url(#shadow)">
+    <rect x="290" y="530" width="220" height="168" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 290 542 Q 290 530 302 530 L 498 530 Q 510 530 510 542 L 510 576 L 290 576 Z" fill="#0E7C7B"/>
+    <text x="400" y="559" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">MongoDB</text>
+    <text x="400" y="606" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F2537">NoSQL Document</text>
+    <text x="400" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">Historique récent</text>
+    <text x="400" y="649" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">des trajets usagers</text>
+    <rect x="320" y="663" width="160" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="400" y="680" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0E7C7B">API et app mobile</text>
+  </g>
+
+  <!-- Target 3: PostgreSQL / Entrepôt -->
+  <g filter="url(#shadow)">
+    <rect x="545" y="530" width="220" height="168" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 545 542 Q 545 530 557 530 L 753 530 Q 765 530 765 542 L 765 576 L 545 576 Z" fill="#0F2537"/>
+    <text x="655" y="559" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Entrepôt / PostgreSQL</text>
+    <text x="655" y="606" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#0F2537">Relationnel structuré</text>
+    <text x="655" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">Fréquentation par ligne,</text>
+    <text x="655" y="649" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">station et tranche horaire</text>
+    <rect x="575" y="663" width="160" height="24" rx="12" fill="#E2E8F0"/>
+    <text x="655" y="680" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0F2537">Reporting métier</text>
+  </g>
+
+  <!-- Footer -->
+  <g filter="url(#shadow)">
+    <rect x="35" y="724" width="730" height="82" rx="12" fill="#FFFFFF"/>
+    <rect x="35" y="724" width="730" height="8" rx="4" fill="#0F2537"/>
+    <text x="400" y="758" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2537">Exigences opérationnelles et réglementaires</text>
+    <text x="400" y="783" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Idempotence (retard hors ligne, doublons) • Pseudonymisation dès l'entrée • Haute volumétrie</text>
+  </g>
+</svg>
