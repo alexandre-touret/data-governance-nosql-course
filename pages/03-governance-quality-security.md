@@ -53,6 +53,30 @@ backgroundSize: contain
 
 ---
 layout: image-right
+image: /gouvernance_matrice_raci.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_td]:py-1.5 [&_th]:py-1.5"
+---
+
+## Formaliser les responsabilités : la matrice RACI
+
+La matrice **RACI** clarifie le rôle de chaque acteur pour chaque processus de gouvernance :
+
+| **Lettre** | **Rôle** | **Signification** |
+|---|---|---|
+| **R** | *Responsible* | **Réalise** opérationnellement la tâche (*Engineer*, *Steward*) |
+| **A** | *Accountable* | **Décide et rend des comptes** ; **un seul A par activité** (*Owner*, *DPO*) |
+| **C** | *Consulted* | **Consulté** en amont pour son expertise (*DPO*, sécurité, métier) |
+| **I** | *Informed* | **Informé** du résultat ou d'un incident (équipes consommatrices) |
+
+> Une matrice RACI évite les zones grises lors d'un incident qualité ou d'un audit réglementaire.
+
+<!--
+Insister en vue du TD : chaque ligne d'une matrice RACI comporte obligatoirement un et un seul « A » (celui qui tranche et assume la responsabilité finale), tandis qu'il peut y avoir plusieurs « R » qui exécutent les actions techniques ou fonctionnelles.
+-->
+
+---
+layout: image-right
 image: /Data-Governance.png 
 backgroundSize: contain
 ---
@@ -119,6 +143,28 @@ backgroundSize: contain
 5. **Remonter** les incidents au steward
 
 PDCA : _Plan-Do-Check-Act_
+
+---
+layout: image-right
+image: /gouvernance_observabilite_incident.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_li]:my-0.5 [&_p]:my-1.5"
+---
+
+## Observabilité et qualification d'un incident qualité
+
+L'**observabilité** applique la supervision applicative aux flux de données en continu :
+
+- **Volumétrie** : chute brutale (terminaux muets) ou pic anormal de doublons
+- **Fraîcheur** : retard de livraison par rapport au contrat de service (*SLA*)
+- **Schéma et validité** : champ manquant, type modifié, hausse du taux de rejet en quarantaine
+- **Distribution** : dérive des valeurs (montants aberrants, coordonnées GPS à 0,0)
+
+**Qualifier un incident** consiste à identifier la **dimension** touchée, remonter à la **source** via le *lineage*, mesurer l'**impact métier ou RGPD**, puis isoler et corriger.
+
+<!--
+Prépare directement l'Exercice 2 du TD : face à un incident qualité, on ne corrige pas « à l'aveugle » dans le rapport final ; on isole les données douteuses en quarantaine, on évalue la criticité métier avec le Data Steward et le Data Owner, et on ajoute une règle de contrôle dans le pipeline.
+-->
 
 ---
 
@@ -214,6 +260,26 @@ La protection des données s'opère au repos **ET** lors des transferts (API, fi
 | **Anonymisation** | Irréversible | Non | Agrégats |
 
 Une donnée pseudonymisée **reste personnelle** au sens du RGPD.
+
+---
+layout: image-right
+image: /gouvernance_effacement_rgpd.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_li]:my-1 [&_p]:my-1.5"
+---
+
+## En pratique : traiter une demande d'effacement RGPD
+
+Exercer le **droit à l'effacement** dans une architecture distribuée impose quatre étapes :
+
+1. **Cartographier (*lineage*)** : retrouver toutes les cibles détenant la donnée (SQL, NoSQL, *data lake*, caches, sauvegardes) dans le délai légal d'**un mois**
+2. **Vérifier les exceptions légales** : ne pas détruire les pièces soumises à une obligation légale (ex. : facturation conservée **10 ans**), mais en verrouiller l'accès
+3. **Supprimer ou rompre l'identifiant** : effacer le profil client et supprimer le lien dans la **table de correspondance** pour rendre anonymes les historiques pseudonymisés
+4. **Gérer les sauvegardes et tracer** : appliquer une rétention courte (**TTL**), rejouer les suppressions en cas de restauration et journaliser l'action
+
+<!--
+Point clé pour l'Exercice 2 du TD : montrer pourquoi la pseudonymisation dès l'ingestion et le référencement (plutôt que la duplication des données nominatives dans MongoDB ou le data lake) rendent l'effacement RGPD techniquement réalisable à grande échelle.
+-->
 
 ---
 layout: image
