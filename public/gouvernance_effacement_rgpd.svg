@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="48" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#0F2537">Demande d'effacement RGPD (Art. 17)</text>
+  <text x="400" y="74" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Propagation sur toute la chaîne de données sous pilotage du DPO</text>
+
+  <!-- Step 1: Request & Qualification -->
+  <g filter="url(#shadow)">
+    <rect x="110" y="96" width="580" height="86" rx="12" fill="#0F2537"/>
+    <text x="400" y="131" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">1. Réception, vérification d'identité et cartographie</text>
+    <text x="400" y="158" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CBD5E1">Délai légal : 1 mois • Identification des systèmes via le registre et le lineage</text>
+  </g>
+
+  <!-- Fan-out to 4 Systems -->
+  <path d="M 400 182 L 400 214 M 215 214 L 585 214" fill="none" stroke="#4A6B82" stroke-width="2.5"/>
+  <line x1="215" y1="214" x2="215" y2="244" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="585" y1="214" x2="585" y2="244" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box A: Bases opérationnelles (CRM / Abonnements) -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="250" width="340" height="170" rx="12" fill="#FFFFFF"/>
+    <path d="M 45 262 Q 45 250 57 250 L 373 250 Q 385 250 385 262 L 385 294 L 45 294 Z" fill="#0E7C7B"/>
+    <text x="215" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">CRM &amp; Profils (SQL / NoSQL)</text>
+    <rect x="68" y="308" width="118" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="127" y="324" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0E7C7B">SUPPRESSION</text>
+    <text x="68" y="354" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">• Effacement des données</text>
+    <text x="68" y="375" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">  nominatives, e-mail, téléphone</text>
+    <text x="68" y="398" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">• Révocation des sessions/caches</text>
+  </g>
+
+  <!-- Box B: Facturation & Comptabilité (Exception légale !) -->
+  <g filter="url(#shadow)">
+    <rect x="415" y="250" width="340" height="170" rx="12" fill="#FFFFFF"/>
+    <path d="M 415 262 Q 415 250 427 250 L 743 250 Q 755 250 755 262 L 755 294 L 415 294 Z" fill="#EF4444"/>
+    <text x="585" y="278" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">Facturation &amp; Paiements (SQL)</text>
+    <rect x="438" y="308" width="156" height="24" rx="12" fill="#FEE2E2"/>
+    <text x="516" y="324" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C">EXCEPTION LÉGALE</text>
+    <text x="438" y="354" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">• Conservation obligatoire (10 ans</text>
+    <text x="438" y="375" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">  Code de commerce)</text>
+    <text x="438" y="398" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#0F2537">• Archivage isolé, accès restreint</text>
+  </g>
+
+  <!-- Second Row Connectors -->
+  <line x1="215" y1="420" x2="215" y2="454" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="585" y1="420" x2="585" y2="454" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Box C: Table de correspondance & Data Lake -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="460" width="340" height="184" rx="12" fill="#FFFFFF"/>
+    <path d="M 45 472 Q 45 460 57 460 L 373 460 Q 385 460 385 472 L 385 504 L 45 504 Z" fill="#0F2537"/>
+    <text x="215" y="488" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">Data Lake &amp; Validations</text>
+    <rect x="68" y="518" width="190" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="163" y="534" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0E7C7B">RUPTURE DU PSEUDONYME</text>
+    <text x="68" y="564" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">• Suppression du lien Alice ↔ USR_8f3a</text>
+    <text x="68" y="586" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">  dans la table de correspondance</text>
+    <text x="68" y="612" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0E7C7B">→ Historiques rendus anonymes</text>
+    <text x="68" y="630" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">  sans casser les statistiques</text>
+  </g>
+
+  <!-- Box D: Sauvegardes & Logs -->
+  <g filter="url(#shadow)">
+    <rect x="415" y="460" width="340" height="184" rx="12" fill="#FFFFFF"/>
+    <path d="M 415 472 Q 415 460 427 460 L 743 460 Q 755 460 755 472 L 755 504 L 415 504 Z" fill="#4A6B82"/>
+    <text x="585" y="488" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">Sauvegardes &amp; Journaux</text>
+    <rect x="438" y="518" width="176" height="24" rx="12" fill="#E2E8F0"/>
+    <text x="526" y="534" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">EXPIRATION (TTL) &amp; REJEU</text>
+    <text x="438" y="564" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">• Expiration automatique par</text>
+    <text x="438" y="586" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">  politique de rétention courte</text>
+    <text x="438" y="612" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">• Liste d'effacement rejouée en</text>
+    <text x="438" y="632" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#334155">  cas de restauration de backup</text>
+  </g>
+
+  <!-- Step 4: Audit Trail Footer -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="672" width="710" height="128" rx="14" fill="#0F2537"/>
+    <rect x="275" y="688" width="250" height="28" rx="14" fill="#0E7C7B"/>
+    <text x="400" y="707" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">PREUVE DE CONFORMITÉ</text>
+    <text x="400" y="746" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF">Journaliser l'exécution et répondre à l'usager</text>
+    <text x="400" y="776" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CCFBF1">Tracer la date, les systèmes purgés et les exceptions légales invoquées.</text>
+  </g>
+</svg>
