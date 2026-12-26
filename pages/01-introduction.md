@@ -31,7 +31,7 @@ Nous nous attarderons particulièrement sur les bases de données orientées doc
 2. Gouvernance, qualité et sécurité de la donnée
 3. Différentes technologies pour différents usages
 4. Bases de données NoSQL
-5. Conclusion
+5. Ingestion et pipelines de données
 6. Bibliographie
 
 ---
