@@ -86,17 +86,17 @@ class: "text-xs leading-snug [&_h2]:text-2xl [&_h2]:leading-tight [&_h2]:mb-2 [&
 
 ## Exemple : ingestion des terminaux de transport en commun
 
-Sur un réseau de bus et de tramway, les validations suivent une chaîne d'ingestion découplée :
+Sur un réseau de bus et de tramway, les validations suivent une chaîne d'ingestion exposée par API :
 
-1. **Collecte en continu** : les terminaux publient leurs événements vers **Kafka** (*topic* `validations`) qui absorbe les pics de flux
+1. **Collecte par API** : les terminaux envoient leurs événements à des **API d'ingestion** (`POST /validations`) qui authentifient et régulent les flux
 2. **Contrôles qualité** : validation du schéma et des doublons ; les rejets partent en **quarantaine** avec alerte au *steward*
-3. **Distribution ciblée** : ***data lake* Bronze** (brut), **MongoDB** (historique récent et API) et **PostgreSQL / entrepôt** (*reporting*)
+3. **Distribution ciblée** : ***data lake*** (brut), **MongoDB** (historique récent et API) et **PostgreSQL** (*reporting*)
 
 **Points d'attention** :
-- **Mode hors ligne** : arrivées tardives et doublons imposent l'**idempotence**
+- **Mode hors ligne** : arrivées tardives et doublons imposent l'**idempotence** des appels API
 - **Protection RGPD** : **pseudonymisation** appliquée dès l'ingestion
 - **Volumétrie** : ordre de grandeur de plusieurs millions d'événements par jour
 
 <!--
-Kafka n'est pas détaillé dans ce cours : le présenter simplement comme un tampon de flux résilient qui découple les équipements embarqués des bases cibles. Relier cet exemple complet à chaque étape du cycle de vie de la donnée (chapitre 2) et aux technologies choisies par usage (chapitres 4 et 5).
+Présenter les API d'ingestion comme le point d'entrée maîtrisé (authentification des terminaux, contrat d'interface, limitation de débit et envois unitaires ou par lots après une coupure réseau) qui découple les équipements embarqués des bases de stockage. Relier cet exemple complet à chaque étape du cycle de vie de la donnée (chapitre 2) et aux technologies choisies par usage (chapitres 4 et 5).
 -->
