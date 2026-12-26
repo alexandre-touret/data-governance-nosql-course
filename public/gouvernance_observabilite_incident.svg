@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="48" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#0F2537">Observabilité et gestion d'incident</text>
+  <text x="400" y="74" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Détecter automatiquement les dérives et qualifier leur impact</text>
+
+  <!-- Dashboard Mock Card -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="96" width="700" height="310" rx="14" fill="#FFFFFF"/>
+    <path d="M 50 108 Q 50 96 62 96 L 738 96 Q 750 96 750 108 L 750 142 L 50 142 Z" fill="#0F2537"/>
+    <circle cx="78" cy="119" r="6" fill="#EF4444"/>
+    <circle cx="98" cy="119" r="6" fill="#F59E0B"/>
+    <circle cx="118" cy="119" r="6" fill="#10B981"/>
+    <text x="400" y="125" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Supervision du flux « validations » — Indicateurs clés</text>
+
+    <!-- 5 Pillars Grid (2x2 + 1) -->
+    <!-- Card 1: Volume Alert -->
+    <rect x="74" y="160" width="314" height="106" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+    <text x="94" y="186" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#DC2626">ALERTE VOLUMÉTRIE</text>
+    <text x="94" y="216" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#0F2537">−58 % vs J−7</text>
+    <text x="94" y="244" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#7F1D1D">Terminaux ligne T2 hors ligne</text>
+
+    <!-- Card 2: Fraîcheur -->
+    <rect x="412" y="160" width="314" height="106" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+    <text x="432" y="186" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0E7C7B">FRAÎCHEUR (SLA &lt; 5 MIN)</text>
+    <text x="432" y="216" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#0F2537">Retard : 1 min 20</text>
+    <text x="432" y="244" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#115E59">Ingestion nominale</text>
+
+    <!-- Bottom 3 pills: Schéma, Rejets, Distribution -->
+    <rect x="74" y="282" width="204" height="102" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="176" y="310" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2537">Schéma</text>
+    <text x="176" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">Champ supprimé</text>
+    <text x="176" y="356" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">ou type modifié</text>
+
+    <rect x="298" y="282" width="204" height="102" rx="10" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+    <text x="400" y="310" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#B91C1C">Taux de rejet</text>
+    <text x="400" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#DC2626">4,8 % en quarantaine</text>
+    <text x="400" y="356" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#7F1D1D">Seuil d'alerte : &gt; 1 %</text>
+
+    <rect x="522" y="282" width="204" height="102" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="624" y="310" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2537">Distribution</text>
+    <text x="624" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">Valeurs nulles,</text>
+    <text x="624" y="356" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">GPS à (0, 0)</text>
+  </g>
+
+  <!-- Qualification Workflow Title -->
+  <text x="400" y="446" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#0F2537">Démarche de qualification d'un incident</text>
+
+  <!-- 4 Steps Vertical/Grid -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="468" width="700" height="72" rx="10" fill="#FFFFFF"/>
+    <rect x="50" y="468" width="48" height="72" rx="10" fill="#0F2537"/>
+    <text x="74" y="511" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">1</text>
+    <text x="116" y="499" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Caractériser l'anomalie</text>
+    <text x="116" y="523" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Quelle dimension qualité est touchée (complétude, unicité, fraîcheur, validité) ?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="50" y="554" width="700" height="72" rx="10" fill="#FFFFFF"/>
+    <rect x="50" y="554" width="48" height="72" rx="10" fill="#0E7C7B"/>
+    <text x="74" y="597" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">2</text>
+    <text x="116" y="585" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Identifier l'origine et la propagation (Lineage)</text>
+    <text x="116" y="609" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Quelle source produit l'erreur et quels rapports, API ou modèles aval sont impactés ?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="50" y="640" width="700" height="72" rx="10" fill="#FFFFFF"/>
+    <rect x="50" y="640" width="48" height="72" rx="10" fill="#4A6B82"/>
+    <text x="74" y="683" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">3</text>
+    <text x="116" y="671" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Évaluer la criticité métier et réglementaire</text>
+    <text x="116" y="695" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Impact financier, facturation erronée, information voyageur fausse ou risque RGPD ?</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="50" y="726" width="700" height="76" rx="10" fill="#FFFFFF"/>
+    <rect x="50" y="726" width="48" height="76" rx="10" fill="#0F2537"/>
+    <text x="74" y="771" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">4</text>
+    <text x="116" y="757" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Isoler, corriger à la source et rejouer</text>
+    <text x="116" y="781" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Mise en quarantaine immédiate (Engineer), arbitrage (Steward/Owner) et règle préventive.</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="50" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#0F2537">Exemple de matrice RACI (transport)</text>
+  <text x="400" y="76" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Répartition claire des rôles par activité de gouvernance</text>
+
+  <!-- RACI Legend Pills -->
+  <g transform="translate(50, 98)">
+    <rect x="0" y="0" width="162" height="44" rx="10" fill="#0E7C7B"/>
+    <text x="81" y="20" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">R — Responsible</text>
+    <text x="81" y="36" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#CCFBF1">Réalise l'action</text>
+
+    <rect x="179" y="0" width="162" height="44" rx="10" fill="#0F2537"/>
+    <text x="260" y="20" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">A — Accountable</text>
+    <text x="260" y="36" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#CBD5E1">Valide (1 seul / ligne)</text>
+
+    <rect x="358" y="0" width="162" height="44" rx="10" fill="#4A6B82"/>
+    <text x="439" y="20" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">C — Consulted</text>
+    <text x="439" y="36" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#E2E8F0">Donne un avis expert</text>
+
+    <rect x="537" y="0" width="163" height="44" rx="10" fill="#CBD5E1"/>
+    <text x="618.5" y="20" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0F2537">I — Informed</text>
+    <text x="618.5" y="36" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#334155">Tenu informé</text>
+  </g>
+
+  <!-- Matrix Table Card -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="164" width="700" height="492" rx="14" fill="#FFFFFF"/>
+    <path d="M 50 176 Q 50 164 62 164 L 738 164 Q 750 164 750 176 L 750 226 L 50 226 Z" fill="#0F2537"/>
+
+    <!-- Column Headers -->
+    <text x="175" y="201" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Activité</text>
+    <text x="345" y="193" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Data</text>
+    <text x="345" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Owner</text>
+    <text x="445" y="193" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Data</text>
+    <text x="445" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Steward</text>
+    <text x="545" y="193" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Data</text>
+    <text x="545" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Engineer</text>
+    <text x="635" y="201" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">DPO</text>
+    <text x="708" y="201" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Analyste</text>
+
+    <!-- Row 1: Définir règles d'accès -->
+    <text x="70" y="268" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F2537">Autoriser l'accès</text>
+    <text x="70" y="288" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">aux validations</text>
+    <circle cx="345" cy="274" r="18" fill="#0F2537"/><text x="345" y="280" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">A</text>
+    <circle cx="445" cy="274" r="18" fill="#0E7C7B"/><text x="445" y="280" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">R</text>
+    <circle cx="545" cy="274" r="18" fill="#0E7C7B"/><text x="545" y="280" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">R</text>
+    <circle cx="635" cy="274" r="18" fill="#4A6B82"/><text x="635" y="280" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">C</text>
+    <circle cx="708" cy="274" r="18" fill="#E2E8F0"/><text x="708" y="280" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+    <line x1="65" y1="318" x2="735" y2="318" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Row 2: Définir règles qualité -->
+    <text x="70" y="358" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F2537">Définir les règles</text>
+    <text x="70" y="378" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">de qualité métier</text>
+    <circle cx="345" cy="364" r="18" fill="#0F2537"/><text x="345" y="370" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">A</text>
+    <circle cx="445" cy="364" r="18" fill="#0E7C7B"/><text x="445" y="370" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">R</text>
+    <circle cx="545" cy="364" r="18" fill="#4A6B82"/><text x="545" y="370" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">C</text>
+    <circle cx="635" cy="364" r="18" fill="#E2E8F0"/><text x="635" y="370" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+    <circle cx="708" cy="364" r="18" fill="#4A6B82"/><text x="708" y="370" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">C</text>
+    <line x1="65" y1="408" x2="735" y2="408" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Row 3: Implémenter contrôles pipeline -->
+    <text x="70" y="448" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F2537">Coder les contrôles</text>
+    <text x="70" y="468" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">dans le pipeline</text>
+    <circle cx="345" cy="454" r="18" fill="#E2E8F0"/><text x="345" y="460" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+    <circle cx="445" cy="454" r="18" fill="#0F2537"/><text x="445" y="460" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">A</text>
+    <circle cx="545" cy="454" r="18" fill="#0E7C7B"/><text x="545" y="460" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">R</text>
+    <circle cx="635" cy="454" r="18" fill="#E2E8F0"/><text x="635" y="460" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+    <circle cx="708" cy="454" r="18" fill="#E2E8F0"/><text x="708" y="460" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+    <line x1="65" y1="498" x2="735" y2="498" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Row 4: Qualifier incident qualité -->
+    <text x="70" y="538" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F2537">Qualifier un incident</text>
+    <text x="70" y="558" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">de qualité données</text>
+    <circle cx="345" cy="544" r="18" fill="#0F2537"/><text x="345" y="550" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">A</text>
+    <circle cx="445" cy="544" r="18" fill="#0E7C7B"/><text x="445" y="550" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">R</text>
+    <circle cx="545" cy="544" r="18" fill="#4A6B82"/><text x="545" y="550" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">C</text>
+    <circle cx="635" cy="544" r="18" fill="#E2E8F0"/><text x="635" y="550" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+    <circle cx="708" cy="544" r="18" fill="#E2E8F0"/><text x="708" y="550" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+    <line x1="65" y1="588" x2="735" y2="588" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Row 5: Traiter demande RGPD -->
+    <text x="70" y="620" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F2537">Traiter une demande</text>
+    <text x="70" y="640" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">d'effacement RGPD</text>
+    <circle cx="345" cy="624" r="18" fill="#4A6B82"/><text x="345" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">C</text>
+    <circle cx="445" cy="624" r="18" fill="#0E7C7B"/><text x="445" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">R</text>
+    <circle cx="545" cy="624" r="18" fill="#0E7C7B"/><text x="545" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">R</text>
+    <circle cx="635" cy="624" r="18" fill="#0F2537"/><text x="635" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">A</text>
+    <circle cx="708" cy="624" r="18" fill="#E2E8F0"/><text x="708" y="630" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#334155">I</text>
+  </g>
+
+  <!-- Golden Rule Footer -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="684" width="700" height="118" rx="14" fill="#0E7C7B"/>
+    <rect x="260" y="700" width="280" height="28" rx="14" fill="#0F2537"/>
+    <text x="400" y="719" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">RÈGLE DE CONSTRUCTION</text>
+    <text x="400" y="756" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Un seul « A » (Accountable) par ligne</text>
+    <text x="400" y="784" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CCFBF1">Si tout le monde est responsable de la décision, plus personne ne l'est.</text>
+  </g>
+</svg>
