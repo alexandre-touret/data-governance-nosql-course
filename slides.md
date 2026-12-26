@@ -45,19 +45,28 @@ Module de formation sur la gouvernance de la donnée et les bases de données No
   <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="slidev-icon-btn">
     <carbon:edit />
   </button>
-  <a href="https://github.com/alexandre-touret/data-governance-nosql" target="_blank" class="slidev-icon-btn">
+  <a href="https://github.com/alexandre-touret/data-governance-nosql-course" target="_blank" class="slidev-icon-btn">
     <carbon:logo-github />
+  </a>
+  <a href="https://github.com/alexandre-touret/data-governance-nosql-course/blob/main/LICENSE" target="_blank" class="slidev-icon-btn" title="Licence CC0 1.0">
+    <mdi:creative-commons />
   </a>
 </div>
 
 ---
+layout: section
 transition: fade-out
 ---
 # Gouvernance de la donnée et bases de données NoSQL
 
 ## Cours Bases de données 
 
+<br/>
+
 ### Alexandre Touret
+<br/>
+Licence CC0 1.0 Universel (CC0 1.0) Public Domain Dedication
+
 ---
 src: ./pages/01-introduction.md
 ---

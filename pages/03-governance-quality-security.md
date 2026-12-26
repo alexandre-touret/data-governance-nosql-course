@@ -1,177 +1,223 @@
-- Qui fait quoi dans une entreprise ? Data steward, Engineer, DPO
+---
+layout: section
+---
 
-   - Qualité et observabilité
+# Gouvernance, qualité et sécurité
 
-       . Qu'est-ce qu'une donnée « propre » / « sale » ?
+---
+layout: image-right
+image: /gouvernance_donnee_definition.jpeg
+backgroundSize: contain
+---
 
-       . Comment rend-on une donnée « propre » ?
+## Gouvernance de la donnée : définition
 
-       parler de référentiel
+<br/>
 
-   - Cadre légal, sécurité
+> Ensemble de **rôles, processus, règles et outils** garantissant que les données sont fiables, sécurisées, conformes et valorisées.
 
-       . RGPD, AI Act, souveraineté
+<br/>
 
-       . RBAC, ABAC
+- Ce n'est **pas** seulement un sujet technique : c'est de l'organisation
+- Gouvernance et gestion : la gouvernance **décide** et **contrôle**, la gestion **exécute**
 
-       . Resource scoping
-
-       . Pseudonymisation, tokenisation
+---
+layout: image-right
+image: /raci_1.jpeg
+backgroundSize: contain
 
 ---
 
-A trier 
+## Qui fait quoi ? Les rôles clés
 
-
- 2. GOUVERNANCE, QUALITÃ‰, SÃ‰CURITÃ‰ (40 min)
-
-## Slide 11 â€” Gouvernance de la donnÃ©e : dÃ©finition
-> Ensemble de **rÃ´les, processus, rÃ¨gles et outils** garantissant que les donnÃ©es sont fiables, sÃ©curisÃ©es, conformes et valorisÃ©es.
-
-- Ce n'est **pas** seulement un sujet technique : c'est de l'organisation
-- Gouvernance â‰  gestion : la gouvernance **dÃ©cide** et **contrÃ´le**, la gestion **exÃ©cute**
-
-**Visuel** : trois cercles : Personnes / Processus / Technologie.
-
-## Slide 12 â€” Qui fait quoi ? Les rÃ´les clÃ©s
-| RÃ´le | ResponsabilitÃ© |
+| **Rôle** | **Responsabilité** |
 |---|---|
-| **Data Owner** | Responsable mÃ©tier d'un domaine de donnÃ©es ; dÃ©cide des accÃ¨s et de l'usage |
-| **Data Steward** | Garant de la qualitÃ©, des dÃ©finitions, de la cohÃ©rence au quotidien |
-| **Data Engineer** | Construit et opÃ¨re les pipelines et plateformes |
-| Data Scientist / Analyst | Exploite et valorise |
-| DPO | Garant de la conformitÃ© RGPD |
+| **Data Owner** | Responsable métier d'un domaine de données ; décide des accès et de l'usage |
+| **Data Steward** | Garant de la qualité, des définitions, de la cohérence au quotidien |
+| **Data Engineer** | Construit et opère les pipelines et plateformes |
+| **Data Scientist / Analyst** | Exploite et valorise les données |
+| **DPO** | Garant de la conformité RGPD |
 
-**Visuel** : organigramme avec flÃ¨ches Â« dÃ©cide / contrÃ´le / construit / utilise Â».
-**Notes** : Insister sur la diffÃ©rence **Owner (dÃ©cide)** / **Steward (fait vivre)** / **Engineer (outille)**. L'ingÃ©nieur n'est pas propriÃ©taire de la donnÃ©e qu'il manipule.
+---
 
-## Slide 13 â€” Exemple TransCitÃ© : qui est responsable de quoi ?
-| DonnÃ©e | Owner | Steward | Engineer |
+## Exemple d'un transporteur : qui est responsable de quoi ?
+
+<br/>
+
+| **Donnée** | **Data Owner** | **Data Steward** | **Data Engineer** |
 |---|---|---|---|
-| Abonnements | Direction commerciale | Ã‰quipe relation client | Ã‰quipe plateforme |
-| Paiements | Direction financiÃ¨re | ContrÃ´le de gestion | Ã‰quipe paiement |
-| Validations | Exploitation rÃ©seau | Analyste exploitation | Ã‰quipe donnÃ©es |
-| Capteurs stations | Maintenance | RÃ©fÃ©rent technique | Ã‰quipe IoT |
+| Abonnements | Direction commerciale | Équipe relation client | Équipe plateforme |
+| Paiements | Direction financière | Contrôle de gestion | Équipe paiement |
+| Validations | Exploitation réseau | Analyste exploitation | Équipe données |
+| Capteurs stations | Maintenance | Référent technique | Équipe IoT |
 
-**Visuel** : tableau Ã  complÃ©ter en live avec la salle.
-**Notes** : PrÃ©pare la **matrice RACI** du TD.
+---
+layout: image-right
+image: /Data-Governance.png 
+backgroundSize: contain
+---
 
-## Slide 14 â€” Les processus de gouvernance
-- Catalogue de donnÃ©es : quoi, oÃ¹, qui ?
-- Glossaire mÃ©tier : Â« abonnÃ© actif Â» signifie quoi ?
-- **Lineage** : d'oÃ¹ vient la donnÃ©e, par oÃ¹ est-elle passÃ©e ?
-- Gestion des incidents qualitÃ©
-- Revues d'accÃ¨s pÃ©riodiques
+## Les processus de gouvernance
 
-**Visuel** : capture d'un catalogue (DataHub, OpenMetadata, Collibraâ€¦).
-**Notes** : Exemple de piÃ¨ge : Â« client actif Â» dÃ©fini diffÃ©remment par le marketing et la finance.
+<br/>
 
-## Slide 15 â€” QualitÃ© : qu'est-ce qu'une donnÃ©e Â« propre Â» ou Â« sale Â» ?
-| Propre | Sale |
+- Catalogue de données : quoi, qui ?
+- Glossaire métier : que signifie « abonné actif » ?
+- Référentiel : où est la source de vérité ?
+- **_Lineage_** : d'où vient la donnée, par où est-elle passée ?
+- Gestion des incidents qualité
+- Revues d'accès périodiques
+
+---
+layout: image-right
+image: /donnee_propre_sale.jpeg
+backgroundSize: contain
+---
+
+## Qualité : qu'est-ce qu'une donnée _« propre »_ ou _« sale »_ ?
+
+<br/>
+
+| **Propre** | **Sale** |
 |---|---|
 | Identifiant unique | Doublons |
-| Date de naissance cohÃ©rente | Valeurs nulles / aberrantes |
-| Format respectÃ© | Formats mixtes (`12/03/24`, `2024-03-12`) |
-| Ã€ jour | ObsolÃ¨te |
+| Date de naissance cohérente | Valeurs nulles / aberrantes |
+| Format respecté | Formats mixtes (`12/03/24`, `2024-03-12`) |
+| À jour | Obsolète |
 
-**Visuel** : mini-tableau de validations avec des erreurs surlignÃ©es.
-**Notes** : Demander Â« combien d'erreurs voyez-vous ? Â» sur un extrait de validations (zone GPS Ã  0,0 ; heure future ; doublon).
+---
 
-## Slide 16 â€” Les dimensions de la qualitÃ©
-| Dimension | Question | Exemple TransCitÃ© |
+## Les dimensions de la qualité
+
+<br/>
+
+| **Dimension** | **Question** | **Exemple transporteur** |
 |---|---|---|
-| ComplÃ©tude | Manque-t-il des valeurs ? | Validation sans ID de ligne |
-| Exactitude | ReflÃ¨te-t-elle la rÃ©alitÃ© ? | Station mal gÃ©olocalisÃ©e |
-| CohÃ©rence | Identique entre systÃ¨mes ? | Statut abonnement CRM â‰  paiement |
-| ValiditÃ© | Respecte-t-elle le format ? | Code postal sur 3 chiffres |
-| FraÃ®cheur | Est-elle Ã  jour ? | Capteur muet depuis 2 jours |
-| UnicitÃ© | Pas de doublons ? | Double badgeage |
+| **Complétude** | Manque-t-il des valeurs ? | Validation sans ID de ligne |
+| **Exactitude** | Reflète-t-elle la réalité ? | Station mal géolocalisée |
+| **Cohérence** | Identique entre systèmes ? | Statut abonnement CRM ≠ paiement |
+| **Validité** | Respecte-t-elle le format ? | Code postal sur 3 chiffres |
+| **Fraîcheur** | Est-elle à jour ? | Capteur muet depuis 2 jours |
+| **Unicité** | Pas de doublons ? | Double badgeage |
 
-**Visuel** : radar Ã  6 axes.
+---
+layout: image-right
+image: /rendre_donnee_propre.jpeg
+backgroundSize: contain
 
-## Slide 17 â€” Comment rend-on une donnÃ©e Â« propre Â» ?
-1. **PrÃ©venir** Ã  la source (validation Ã  la saisie, contrats de donnÃ©es)
-2. **Mesurer** (rÃ¨gles, indicateurs, seuils)
-3. **Corriger** (nettoyage, dÃ©duplication, standardisation)
-4. **Surveiller** (alertes) â†’ **observabilitÃ©**
+---
+
+
+## Comment rend-on une donnée « propre » ?
+
+<br/>
+
+1. **Prévenir** à la source (validation à la saisie, contrats de données)
+2. **Mesurer** (règles, indicateurs, seuils)
+3. **Corriger** (nettoyage, déduplication, standardisation)
+4. **Surveiller** (alertes, observabilité)
 5. **Remonter** les incidents au steward
 
-**Visuel** : boucle PDCA (mesurer â†’ corriger â†’ surveiller).
-**Notes** : Le meilleur nettoyage est celui qu'on n'a pas Ã  faire : corriger Ã  la source coÃ»te moins cher qu'en aval.
+PDCA : _Plan-Do-Check-Act_
 
-## Slide 18 â€” ObservabilitÃ© des donnÃ©es
-Surveiller en continu :
-- **Volumes** (chute brutale = capteurs en panne)
-- **FraÃ®cheur** (retard d'ingestion)
-- **Taux d'erreur / de rejet**
-- **SchÃ©ma** (colonne ajoutÃ©e ou supprimÃ©e)
-- **Distribution** (dÃ©rive des valeurs)
+---
 
-**Visuel** : dashboard avec alerte rouge Â« volume âˆ’60 % vs J-7 Â».
-**Notes** : C'est le monitoring applicatif, appliquÃ© aux donnÃ©es.
+## Cadre légal : vue d'ensemble
 
-## Slide 19 â€” Cadre lÃ©gal : vue d'ensemble
-| Texte | IdÃ©e clÃ© |
+<br/>
+
+| Texte | Idée clé |
 |---|---|
-| **RGPD** | Protection des donnÃ©es personnelles |
-| **AI Act** | Encadrement des systÃ¨mes d'IA selon le risque |
-| **Data Act** | AccÃ¨s et partage des donnÃ©es gÃ©nÃ©rÃ©es par les objets connectÃ©s |
-| **SouverainetÃ©** | OÃ¹ sont hÃ©bergÃ©es les donnÃ©es, quelle juridiction s'applique |
+| **RGPD**[@RGPD] | Protection des données personnelles |
+| **AI Act**[@AIAct] | Encadrement des systèmes d'IA selon le risque |
+| **Data Act**[@DataAct] | Accès et partage des données générées par les objets connectés |
+| **Souveraineté** | Où sont hébergées les données, quelle juridiction s'applique ? |
 
-**Visuel** : frise des textes europÃ©ens.
-**Notes** : Ne pas faire un cours de droit : l'objectif est de savoir ce que Ã§a implique pour l'architecture.
+---
+layout: image-right
+image: /personal_data.jpeg
+backgroundSize: contain
 
-## Slide 20 â€” RGPD : ce qu'il faut retenir en tant qu'ingÃ©nieur
-- Base lÃ©gale et **consentement**
-- **Minimisation** : ne collecter que le nÃ©cessaire
-- **Limitation de conservation**
-- Droits : accÃ¨s, rectification, **effacement**, portabilitÃ©
-- **Privacy by design** + **registre des traitements**
-- Sanctions : jusqu'Ã  **20 Mâ‚¬ ou 4 % du CA mondial**
+---
 
-**Visuel** : icÃ´nes des droits.
-**Notes** : ConsÃ©quence technique : savoir **retrouver et supprimer** toutes les donnÃ©es d'une personne dans **tous** les systÃ¨mes (y compris sauvegardes, data lake, caches) â†’ c'est l'enjeu de l'Exercice 2 du TD.
+## RGPD : les points clés
 
-## Slide 21 â€” AI Act et souverainetÃ©
-- **AI Act** : approche par niveaux de risque (inacceptable / haut / limitÃ© / minimal)
-- SystÃ¨mes Ã  haut risque : exigences de qualitÃ© des donnÃ©es, documentation, traÃ§abilitÃ©, supervision humaine
-- **SouverainetÃ©** : cloud hors UE, lois extraterritoriales ; choix d'hÃ©bergement, de chiffrement, de clÃ©s (BYOK/HYOK)
+<br/>
 
-**Visuel** : pyramide des risques de l'AI Act.
-**Notes** : Exemple : la reconnaissance faciale dans les stations est un cas sensible. L'info voyageurs est de risque minimal.
+- Base légale et **consentement**
+- **Minimisation** : ne collecter que le nécessaire
+- **Limitation de la conservation**
+- Droits : accès, rectification, **effacement**, portabilité
+- **_Privacy by design_** + **registre des traitements**
+- Sanctions : jusqu'à **20 millions d'euros ou 4 % du CA mondial**
 
-## Slide 22 â€” ContrÃ´le d'accÃ¨s : RBAC, ABAC, resource scoping
-| ModÃ¨le | Principe | Exemple |
+<!--
+**Notes** : Conséquence technique : savoir **retrouver et supprimer** toutes les données d'une personne dans **tous** les systèmes (y compris sauvegardes, data lake, caches) → c'est l'enjeu de l'Exercice 2 du TD.
+-->
+
+---
+layout: image-right
+image: /pyramide_ia_act.png
+backgroundSize: contain
+
+--- 
+
+## AI Act et souveraineté
+
+<br/>
+
+> L'AI Act (ou Règlement européen sur l'intelligence artificielle, Règlement (UE) 2024/1689) est le premier cadre juridique complet au monde qui régule l'intelligence artificielle au sein de l'Union européenne. Inspiré par le RGPD, il vise à garantir que les systèmes d'IA déployés sur le marché européen soient sûrs, transparents, respectueux des droits fondamentaux et proportionnés aux risques.
+
+- Systèmes à haut risque : exigences de qualité des données, documentation, traçabilité, supervision humaine
+- **Souveraineté** : cloud hors UE, lois extraterritoriales ; choix d'hébergement, de chiffrement, de clés (BYOK/HYOK)
+
+Exemple : la reconnaissance faciale dans les stations est un cas sensible. L'information voyageurs présente un risque minimal.
+
+<!--
+
+TODO voir si c'est pertinent 
+
+**Notes** : Exemple : la reconnaissance faciale dans les stations est un cas sensible. L'information voyageurs présente un risque minimal.
+-->
+
+---
+
+## Contrôle d'accès : RBAC, ABAC, ReBAC, resource scoping
+
+<br/>
+
+| **Modèle** | **Principe** | **Exemple** |
 |---|---|---|
-| **RBAC** | AccÃ¨s selon le **rÃ´le** | Â« Analyste Â» lit les validations |
-| **ABAC** | AccÃ¨s selon des **attributs** (utilisateur, ressource, contexte) | Un manager accÃ¨de aux donnÃ©es de **sa** rÃ©gion, en heures ouvrÃ©es |
-| **Resource scoping** | Limiter le **pÃ©rimÃ¨tre** d'une ressource ou d'un jeton | Jeton limitÃ© Ã  une collection ou Ã  une ligne |
+| **RBAC** | Accès selon le **rôle** | « Analyste » lit les validations |
+| **ABAC** | Accès selon des **attributs** (utilisateur, ressource, contexte) | Un manager accède aux données de **sa** région, en heures ouvrées |
+| **ReBAC** | Accès selon les relations entre les utilisateurs et les ressources | Un manager accède aux données de son équipe |
+| **Resource scoping** | Limiter le **périmètre** d'une ressource ou d'un jeton | Jeton limité à une collection ou à une ligne |
 
-Principe commun : **moindre privilÃ¨ge**.
+Principe commun : **moindre privilège**.
 
-**Visuel** : matrice rÃ´les Ã— ressources, puis une rÃ¨gle ABAC en pseudo-code.
-**Notes** : RBAC est simple mais explose en nombre de rÃ´les ; ABAC est plus fin mais plus complexe Ã  auditer.
+<!-- 
+**Notes** : RBAC est simple mais explose en nombre de rôles ; ABAC est plus fin mais plus complexe à auditer.
+-->
 
-## Slide 23 â€” ProtÃ©ger la donnÃ©e : pseudonymisation et tokenisation
-| Technique | Principe | RÃ©versible ? | Exemple |
+---
+
+## Protéger la donnée : pseudonymisation et tokenisation
+
+<br/>
+
+La protection des données s'opère au repos **ET** lors des transferts (API, fichiers).
+
+| **Technique** | **Principe** | **Réversible ?** | **Exemple** |
 |---|---|---|---|
-| **Pseudonymisation** | Remplacer l'identifiant par un pseudonyme ; table de correspondance sÃ©parÃ©e | Oui (avec la clÃ©) | `Alice Martin` â†’ `USR_8f3a` |
-| **Tokenisation** | Remplacer la valeur par un jeton ; coffre sÃ©curisÃ© | Oui (via le coffre) | `4970 xxxx` â†’ `TKN_91c2` |
-| Anonymisation | IrrÃ©versible | Non | AgrÃ©gats |
+| **Pseudonymisation** | Remplacer l'identifiant par un pseudonyme ; table de correspondance séparée | Oui (avec la clé) | `Alice Martin` → `USR_8f3a` |
+| **Tokenisation** | Remplacer la valeur par un jeton ; coffre sécurisé | Oui (via le coffre) | `4970 xxxx` → `TKN_91c2` |
+| **Anonymisation** | Irréversible | Non | Agrégats |
 
-âš ï¸ Une donnÃ©e pseudonymisÃ©e **reste personnelle** au sens du RGPD.
+Une donnée pseudonymisée **reste personnelle** au sens du RGPD.
 
-**Visuel** : schÃ©ma Â« base d'analyse â† pseudonymes | table de correspondance isolÃ©e Â».
-**Notes** : Autres couches : chiffrement au repos/en transit, masquage dynamique.
+---
+layout: image
+image: /governance_summary.jpeg
+backgroundSize: contain
+---
 
-## Slide 24 â€” SynthÃ¨se partie 2 : la gouvernance dans le cycle de vie
-| Ã‰tape | Gouvernance associÃ©e |
-|---|---|
-| Collecte | Base lÃ©gale, minimisation, contrat de donnÃ©es |
-| Transformation | RÃ¨gles qualitÃ©, lineage |
-| Stockage | Chiffrement, classification, scoping |
-| Exploitation | RBAC/ABAC, pseudonymisation |
-| Archivage / suppression | DurÃ©es de conservation, effacement |
-
-**Visuel** : la frise du cycle de vie (slide 10) enrichie.
-**Question de transition** : Â« OÃ¹ stocke-t-on tout cela ? Â» â†’ partie 3.
