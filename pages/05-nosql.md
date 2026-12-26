@@ -1,32 +1,66 @@
-# NoSQL
+---
+layout: section
+---
 
-## Slide 28 â€” NoSQL : les 4 familles
-| Famille | ModÃ¨le | Exemple | Cas d'usage |
+# Bases de données NoSQL
+
+---
+layout: image-right
+image: /nosql_4_familles.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_td]:py-1.5 [&_th]:py-1.5"
+---
+
+## NoSQL : les 4 familles
+
+Le terme **NoSQL** (*Not Only SQL*) regroupe quatre grandes familles complémentaires :
+
+| **Famille** | **Modèle** | **Exemple** | **Cas d'usage** |
 |---|---|---|---|
-| ClÃ©-valeur | clÃ© â†’ valeur | Redis | Cache, sessions |
-| **Document** | JSON/BSON | **MongoDB** | Catalogues, profils, Ã©vÃ©nements |
-| OrientÃ©e colonne | familles de colonnes | Cassandra | IoT, sÃ©ries temporelles |
-| Graphe | nÅ“uds + relations | Neo4j | Fraude, recommandation, rÃ©seau |
+| **Clé-valeur** | Clé → valeur | Redis | Cache, sessions, horaires |
+| **Document** | JSON / BSON | **MongoDB** | Catalogues, profils, événements |
+| **Orientée colonne** | Familles de colonnes | Cassandra | IoT, séries temporelles |
+| **Graphe** | Nœuds et relations | Neo4j | Fraude, recommandation, réseau |
 
-> Dans ce cours, on **dÃ©taille le modÃ¨le document** ; les autres sont des repÃ¨res de culture gÃ©nÃ©rale.
+> Dans ce cours, nous **détaillons le modèle document** ; les autres familles constituent des repères de culture générale.
 
-**Visuel** : 4 pictogrammes.
-**Notes** : Rester bref (3 min). Ã‰voquer simplement un cas TransCitÃ© par famille : cache des horaires (Redis), capteurs (Cassandra), graphe du rÃ©seau (Neo4j).
+<!--
+Rester synthétique (environ 3 minutes). Illustrer brièvement un cas d'usage concret sur un réseau de transport pour chaque famille : cache des horaires en temps réel (Redis), télémétrie des capteurs en station (Cassandra), graphe des correspondances du réseau (Neo4j) et événements de validation (MongoDB).
+-->
 
-## Slide 29 â€” Pourquoi NoSQL ? CAP et compromis
-- **3 V** : Volume, VÃ©locitÃ©, VariÃ©tÃ©
-- **ThÃ©orÃ¨me CAP** : en cas de **partition rÃ©seau**, on choisit entre **CohÃ©rence** et **DisponibilitÃ©**
-- **ACID vs BASE** : cohÃ©rence forte vs cohÃ©rence Ã  terme
-- ScalabilitÃ© **horizontale** : *sharding* (rÃ©partition), *rÃ©plication* (copies)
+---
+layout: image-right
+image: /nosql_cap_triangle.svg
+backgroundSize: contain
+class: "text-sm leading-snug [&_h2]:!text-[28px] [&_h2]:!leading-tight [&_li]:my-1"
+---
 
-**Visuel** : triangle CAP, MongoDB placÃ© cÃ´tÃ© CP.
-**Notes** : Le CAP est une simplification : le vrai choix est un spectre (niveaux de cohÃ©rence configurables).
+## Pourquoi le NoSQL ? Théorème CAP et compromis
 
-## Slide 30 â€” Le modÃ¨le document : principe
-- Un **document** = un objet JSON autonome
-- Documents regroupÃ©s en **collections**
-- **SchÃ©ma flexible** (mais `schema validation` possible)
-- On modÃ©lise selon les **accÃ¨s**, pas selon la normalisation
+Les moteurs NoSQL répondent aux limites du relationnel face aux systèmes distribués :
+
+- **Les 3 V** : **Volume** massif, **Vélocité** des flux, **Variété** des structures
+- **Théorème CAP** : en cas de **partition réseau** (*Partition tolerance*), il faut arbitrer entre **Cohérence** (*Consistency*) et **Disponibilité** (*Availability*)
+- **ACID vs BASE** : cohérence forte immédiate face à une disponibilité prioritaire et une **cohérence à terme** (*eventual consistency*)
+- **Scalabilité horizontale** (*scale-out*) : ***sharding*** (répartition des données) et **réplication** (copies redondantes)
+
+<!--
+Préciser que le théorème CAP est une simplification pédagogique : sur un moteur moderne comme MongoDB (positionné côté CP par défaut), le compromis se règle finement par requête grâce à des niveaux de cohérence configurables (read concern et write concern).
+-->
+
+---
+layout: image-right
+image: /nosql_relationnel_vs_document.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_h2]:!text-[28px] [&_h2]:!leading-tight [&_li]:my-0.5 [&_pre]:!py-2 [&_pre]:!px-3 [&_code]:!text-[10.5px]"
+---
+
+## Le modèle document : principe
+
+- Un **document** correspond à un objet **JSON** autonome (stocké en binaire **BSON**)
+- Les documents sont rassemblés au sein de **collections**
+- **Schéma flexible** (*schemaless*), mais encadrable par *schema validation*
+- La modélisation suit les **accès applicatifs**, et non la normalisation
 
 ```json
 {
@@ -34,54 +68,95 @@
   "terminalId": "T-4521",
   "ligne": "T2",
   "horodatage": "2026-03-12T08:41:03Z",
-  "titre": { "type": "abonnement", "userRef": "USR_8f3a" },
+  "titre": {
+    "type": "abonnement",
+    "userRef": "USR_8f3a"
+  },
   "position": { "lat": 48.8566, "lon": 2.3522 }
 }
 ```
 
-**Visuel** : tableau relationnel Ã  gauche, document JSON Ã  droite.
-**Notes** : Un seul document contient ce qu'il faudrait reconstituer par jointure en SQL.
+<!--
+Faire remarquer qu'un unique document embarque l'ensemble des informations d'une validation de transport qu'il faudrait reconstituer par plusieurs jointures en SQL. Noter aussi l'usage de l'identifiant pseudonymisé USR_8f3a dès l'enregistrement.
+-->
 
-## Slide 31 â€” ModÃ©lisation : intÃ©grer ou rÃ©fÃ©rencer ?
-| | IntÃ©grer (embedding) | RÃ©fÃ©rencer |
+---
+layout: image-right
+image: /nosql_embedding_vs_reference.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_h2]:!text-[26px] [&_h2]:!leading-tight [&_h2]:!mb-2 [&_p]:!my-1.5 [&_td]:!py-1 [&_th]:!py-1 [&_blockquote]:!mt-2 [&_blockquote]:!py-1"
+---
+
+## Modélisation : intégrer (*embedding*) ou référencer ?
+
+Le choix d'imbrication dépend du cycle de vie et de la cardinalité des données :
+
+| **Critère** | **Intégrer (*embedding*)** | **Référencer** |
 |---|---|---|
-| Principe | DonnÃ©es imbriquÃ©es dans le document | Identifiant vers un autre document |
-| Atout | Une lecture suffit, atomicitÃ© | Pas de duplication |
-| Risque | Duplication, documents trop gros | Plusieurs requÃªtes |
-| Quand | DonnÃ©es lues ensemble, peu changeantes | DonnÃ©es partagÃ©es, trÃ¨s changeantes |
+| **Principe** | Données imbriquées dans le document | Identifiant pointant vers un autre document |
+| **Atout** | Une seule lecture suffit, atomicité | Pas de duplication, mises à jour ciblées |
+| **Risque** | Duplication, documents trop volumineux | Plusieurs requêtes ou jointures `$lookup` |
+| **Quand** | Données lues ensemble, peu changeantes | Données partagées, volumineuses ou très mutables |
 
-**RÃ¨gle** : *Â« Ce qui est lu ensemble est stockÃ© ensemble. Â»*
+> **Règle d'or** : « Ce qui est lu ensemble est stocké ensemble. »
 
-**Visuel** : deux versions du mÃªme modÃ¨le (commande + lignes).
-**Notes** : Limite MongoDB : 16 Mo par document.
+<!--
+Rappeler la limite technique de MongoDB fixée à 16 Mo par document BSON : on intègre volontiers les lignes d'une commande, mais jamais l'historique illimité des validations d'un voyageur dans son document profil.
+-->
 
-## Slide 32 â€” Le modÃ¨le document en pratique (MongoDB)
+---
+layout: image-right
+image: /nosql_mongodb_compass.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_h2]:!text-[27px] [&_h2]:!leading-tight [&_h2]:!mb-2 [&_pre]:!py-1.5 [&_pre]:!px-2.5 [&_code]:!text-[10px] [&_code]:!leading-snug [&_li]:my-0.5"
+---
+
+## Le modèle document en pratique avec MongoDB
+
 ```javascript
-// InsÃ©rer
-db.validations.insertOne({ terminalId: "T-4521", ligne: "T2", ts: new Date() })
+// Insérer un événement
+db.validations.insertOne({
+  terminalId: "T-4521", ligne: "T2", ts: new Date()
+})
 
-// Chercher
-db.validations.find({ ligne: "T2", ts: { $gte: ISODate("2026-03-12") } })
+// Rechercher par filtre
+db.validations.find({
+  ligne: "T2", ts: { $gte: ISODate("2026-03-12") }
+})
 
-// AgrÃ©ger : frÃ©quentation par ligne
+// Agréger : fréquentation par ligne
 db.validations.aggregate([
   { $match: { ts: { $gte: ISODate("2026-03-12") } } },
   { $group: { _id: "$ligne", total: { $sum: 1 } } }
 ])
 ```
-- **Index** : essentiels pour les performances
-- **RÃ©plication** (replica set), **sharding** (clÃ© de partition)
 
-**Visuel** : capture MongoDB Compass.
-**Notes** : Insister sur le choix de la **clÃ© de partition** (ex. terminalId + date plutÃ´t que date seule : Ã©vite le Â« point chaud Â»).
+- **Index** : indispensables sur les champs filtrés pour maintenir les performances
+- **Réplication** (*replica set*) : haute disponibilité et tolérance aux pannes
+- ***Sharding*** : répartition horizontale selon une **clé de partition** équilibrée
 
-## Slide 33 â€” Gouvernance et NoSQL : les angles morts
-| Risque | Pourquoi ? | Parade |
+<!--
+Insister sur le choix critique de la clé de partition (shard key) : sur un réseau de transport, combiner par exemple terminalId et la date plutôt que d'utiliser l'horodatage seul, afin d'éviter un « point chaud » concentrant toutes les écritures en temps réel sur un unique nœud.
+-->
+
+---
+layout: image-right
+image: /nosql_gouvernance_risques.svg
+backgroundSize: contain
+class: "text-xs leading-snug [&_td]:py-1.5 [&_th]:py-1.5"
+---
+
+## Gouvernance et NoSQL : les angles morts
+
+La souplesse du modèle document exige des garde-fous explicites :
+
+| **Risque** | **Pourquoi ?** | **Parade** |
 |---|---|---|
-| SchÃ©ma flexible â†’ **dÃ©rive** | Chaque Ã©quipe Ã©crit comme elle veut | *Schema validation*, contrats de donnÃ©es |
-| **Duplication** | DonnÃ©es dÃ©normalisÃ©es | Cartographier, lineage |
-| **Effacement RGPD** | MÃªme donnÃ©e copiÃ©e Ã  plusieurs endroits | RÃ©fÃ©rencer l'identifiant, registre |
-| SÃ©curitÃ© par dÃ©faut insuffisante | Instances exposÃ©es, pas d'authentification | Chiffrement, RBAC, rÃ©seau fermÃ© |
+| **Dérive du schéma** | Chaque équipe écrit librement ses champs | *Schema validation*, contrats de données |
+| **Duplication** | Données dénormalisées entre collections | Cartographier les copies, *lineage* |
+| **Effacement RGPD** | Même donnée copiée à plusieurs endroits | Référencer l'identifiant, registre et TTL |
+| **Sécurité par défaut insuffisante** | Instances exposées, accès trop larges | Chiffrement, *RBAC*, réseau fermé |
 
-**Visuel** : lien avec les slides 20, 22 et 23.
-**Notes** : Le NoSQL **dÃ©place** la responsabilitÃ© du schÃ©ma de la base vers l'application et la gouvernance.
+<!--
+Faire le lien direct avec les principes vus au chapitre Gouvernance (contrats de qualité, droit à l'effacement RGPD, contrôle d'accès RBAC et pseudonymisation) : le NoSQL déplace la responsabilité du schéma de la base de données vers l'application et la gouvernance.
+-->

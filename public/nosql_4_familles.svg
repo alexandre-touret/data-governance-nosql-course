@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0E7C7B"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="52" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Les 4 familles de bases NoSQL</text>
+
+  <!-- Card 1: Clé-valeur (Top-Left) -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="84" width="336" height="314" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 48 96 Q 48 84 60 84 L 372 84 Q 384 84 384 96 L 384 132 L 48 132 Z" fill="#4A6B82"/>
+    <text x="216" y="115" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Clé-valeur</text>
+
+    <!-- Pictogram: Key -> Value -->
+    <rect x="68" y="160" width="122" height="58" rx="8" fill="#0F2537"/>
+    <circle cx="88" cy="189" r="9" fill="none" stroke="#5EEAD4" stroke-width="2.5"/>
+    <line x1="97" y1="189" x2="112" y2="189" stroke="#5EEAD4" stroke-width="2.5"/>
+    <text x="148" y="185" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">horaire:</text>
+    <text x="148" y="202" text-anchor="middle" font-family="monospace" font-size="12" fill="#CCFBF1">ligne_T2</text>
+
+    <line x1="194" y1="189" x2="226" y2="189" stroke="#0E7C7B" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+
+    <rect x="234" y="160" width="130" height="58" rx="8" fill="#F0FDFA" stroke="#0E7C7B" stroke-width="1.5"/>
+    <text x="299" y="185" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#0F2537">"2 min"</text>
+    <text x="299" y="203" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="#0E7C7B">accès O(1)</text>
+
+    <line x1="72" y1="242" x2="360" y2="242" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="216" y="272" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#0F2537">Modèle : clé → valeur opaque</text>
+    <rect x="136" y="288" width="160" height="30" rx="15" fill="#F1F5F9"/>
+    <text x="216" y="308" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#4A6B82">Redis • Valkey</text>
+    <text x="216" y="346" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Cache d'horaires, sessions,</text>
+    <text x="216" y="368" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">jetons d'authentification</text>
+  </g>
+
+  <!-- Card 2: Document (Top-Right, Highlighted Focus) -->
+  <g filter="url(#shadow)">
+    <rect x="416" y="84" width="336" height="314" rx="12" fill="#FFFFFF" stroke="#0E7C7B" stroke-width="3"/>
+    <path d="M 416 96 Q 416 84 428 84 L 740 84 Q 752 84 752 96 L 752 132 L 416 132 Z" fill="#0E7C7B"/>
+    <text x="538" y="115" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Document</text>
+    <rect x="622" y="95" width="114" height="25" rx="12" fill="#0F2537"/>
+    <text x="679" y="112" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#CCFBF1">FOCUS COURS</text>
+
+    <!-- Pictogram: JSON Document -->
+    <rect x="454" y="146" width="260" height="84" rx="8" fill="#0F2537"/>
+    <text x="470" y="167" font-family="monospace" font-size="11.5" fill="#5EEAD4">{ "_id": "val_0001",</text>
+    <text x="470" y="185" font-family="monospace" font-size="11.5" fill="#FFFFFF">  "ligne": "T2",</text>
+    <text x="470" y="203" font-family="monospace" font-size="11.5" fill="#CBD5E1">  "titre": { "type": "abo" }</text>
+    <text x="470" y="220" font-family="monospace" font-size="11.5" fill="#5EEAD4">}</text>
+
+    <line x1="440" y1="242" x2="728" y2="242" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="584" y="272" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#0F2537">Modèle : documents JSON / BSON</text>
+    <rect x="504" y="288" width="160" height="30" rx="15" fill="#CCFBF1"/>
+    <text x="584" y="308" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0E7C7B">MongoDB</text>
+    <text x="584" y="346" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Validations, profils usagers,</text>
+    <text x="584" y="368" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">catalogues et événements</text>
+  </g>
+
+  <!-- Card 3: Orientée colonne (Bottom-Left) -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="420" width="336" height="314" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 48 432 Q 48 420 60 420 L 372 420 Q 384 420 384 432 L 384 468 L 48 468 Z" fill="#0F2537"/>
+    <text x="216" y="451" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Orientée colonne</text>
+
+    <!-- Pictogram: Wide Column Family -->
+    <rect x="68" y="490" width="82" height="66" rx="6" fill="#0F2537"/>
+    <text x="109" y="518" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#5EEAD4">capteur</text>
+    <text x="109" y="538" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#FFFFFF">ST_04</text>
+
+    <rect x="156" y="490" width="66" height="66" rx="6" fill="#F0FDFA" stroke="#0E7C7B" stroke-width="1.5"/>
+    <text x="189" y="516" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0E7C7B">08:40</text>
+    <text x="189" y="538" text-anchor="middle" font-family="monospace" font-size="12" fill="#0F2537">21.4°C</text>
+
+    <rect x="228" y="490" width="66" height="66" rx="6" fill="#F0FDFA" stroke="#0E7C7B" stroke-width="1.5"/>
+    <text x="261" y="516" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0E7C7B">08:41</text>
+    <text x="261" y="538" text-anchor="middle" font-family="monospace" font-size="12" fill="#0F2537">21.6°C</text>
+
+    <rect x="300" y="490" width="64" height="66" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="332" y="516" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#64748B">08:42</text>
+    <text x="332" y="538" text-anchor="middle" font-family="monospace" font-size="12" fill="#0F2537">21.9°C</text>
+
+    <line x1="72" y1="578" x2="360" y2="578" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="216" y="608" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#0F2537">Modèle : familles de colonnes</text>
+    <rect x="126" y="624" width="180" height="30" rx="15" fill="#F1F5F9"/>
+    <text x="216" y="644" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2537">Cassandra • HBase</text>
+    <text x="216" y="682" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Télémétrie IoT, capteurs,</text>
+    <text x="216" y="704" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">séries temporelles massives</text>
+  </g>
+
+  <!-- Card 4: Graphe (Bottom-Right) -->
+  <g filter="url(#shadow)">
+    <rect x="416" y="420" width="336" height="314" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 416 432 Q 416 420 428 420 L 740 420 Q 752 420 752 432 L 752 468 L 416 468 Z" fill="#4A6B82"/>
+    <text x="584" y="451" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Graphe</text>
+
+    <!-- Pictogram: Nodes & Edges -->
+    <line x1="514" y1="538" x2="564" y2="504" stroke="#4A6B82" stroke-width="2.2" marker-end="url(#arrow-slate)"/>
+    <line x1="606" y1="504" x2="656" y2="538" stroke="#0E7C7B" stroke-width="2.2" marker-end="url(#arrow-teal)"/>
+    <line x1="520" y1="548" x2="648" y2="548" stroke="#4A6B82" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-slate)"/>
+
+    <circle cx="492" cy="548" r="24" fill="#0F2537"/>
+    <text x="492" y="553" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Gare</text>
+
+    <circle cx="585" cy="496" r="22" fill="#0E7C7B"/>
+    <text x="585" y="501" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">St. A</text>
+
+    <circle cx="678" cy="548" r="24" fill="#4A6B82"/>
+    <text x="678" y="553" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">St. B</text>
+
+    <line x1="440" y1="578" x2="728" y2="578" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="584" y="608" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#0F2537">Modèle : nœuds et relations</text>
+    <rect x="504" y="624" width="160" height="30" rx="15" fill="#F1F5F9"/>
+    <text x="584" y="644" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#4A6B82">Neo4j</text>
+    <text x="584" y="682" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Détection de fraude, réseau,</text>
+    <text x="584" y="704" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">calcul d'itinéraires</text>
+  </g>
+
+  <!-- Footer Banner -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="754" width="704" height="58" rx="10" fill="#FFFFFF"/>
+    <rect x="48" y="754" width="704" height="8" rx="4" fill="#0E7C7B"/>
+    <text x="400" y="791" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F2537">Chaque moteur optimise un mode d'accès spécifique plutôt qu'un modèle universel</text>
+  </g>
+</svg>

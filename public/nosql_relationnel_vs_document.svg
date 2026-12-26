@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0E7C7B"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="50" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Tables normalisées vs document autonome</text>
+
+  <!-- TOP CARD: Relational Model -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="76" width="710" height="304" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 45 88 Q 45 76 57 76 L 743 76 Q 755 76 755 88 L 755 118 L 45 118 Z" fill="#4A6B82"/>
+    <text x="400" y="103" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Modèle relationnel : données normalisées sur plusieurs tables</text>
+
+    <!-- Mini Table 1: VALIDATION -->
+    <rect x="66" y="136" width="198" height="164" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="66" y="136" width="198" height="32" rx="6" fill="#0F2537"/>
+    <text x="165" y="157" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">VALIDATION</text>
+    <text x="80" y="189" font-family="monospace" font-size="12.5" font-weight="700" fill="#0E7C7B">PK id_validation</text>
+    <text x="80" y="214" font-family="monospace" font-size="12.5" fill="#475569">FK id_titre</text>
+    <text x="80" y="239" font-family="monospace" font-size="12.5" fill="#475569">FK id_terminal</text>
+    <text x="80" y="264" font-family="monospace" font-size="12.5" fill="#1E293B">   horodatage</text>
+
+    <!-- JOIN 1 -->
+    <line x1="264" y1="214" x2="296" y2="214" stroke="#4A6B82" stroke-width="2" marker-end="url(#arrow-dark)"/>
+    <text x="281" y="204" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#DC2626">JOIN</text>
+
+    <!-- Mini Table 2: TITRE -->
+    <rect x="301" y="136" width="198" height="164" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="301" y="136" width="198" height="32" rx="6" fill="#0F2537"/>
+    <text x="400" y="157" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">TITRE</text>
+    <text x="315" y="189" font-family="monospace" font-size="12.5" font-weight="700" fill="#0E7C7B">PK id_titre</text>
+    <text x="315" y="214" font-family="monospace" font-size="12.5" fill="#1E293B">   type_titre</text>
+    <text x="315" y="239" font-family="monospace" font-size="12.5" fill="#1E293B">   user_ref</text>
+    <text x="315" y="264" font-family="monospace" font-size="12.5" fill="#64748B">   date_exp</text>
+
+    <!-- JOIN 2 -->
+    <line x1="499" y1="214" x2="531" y2="214" stroke="#4A6B82" stroke-width="2" marker-end="url(#arrow-dark)"/>
+    <text x="516" y="204" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#DC2626">JOIN</text>
+
+    <!-- Mini Table 3: TERMINAL -->
+    <rect x="536" y="136" width="198" height="164" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="536" y="136" width="198" height="32" rx="6" fill="#0F2537"/>
+    <text x="635" y="157" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">TERMINAL</text>
+    <text x="550" y="189" font-family="monospace" font-size="12.5" font-weight="700" fill="#0E7C7B">PK id_terminal</text>
+    <text x="550" y="214" font-family="monospace" font-size="12.5" fill="#1E293B">   ligne</text>
+    <text x="550" y="239" font-family="monospace" font-size="12.5" fill="#1E293B">   latitude</text>
+    <text x="550" y="264" font-family="monospace" font-size="12.5" fill="#1E293B">   longitude</text>
+
+    <!-- Relational Cost Banner -->
+    <rect x="135" y="318" width="530" height="42" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.2"/>
+    <text x="400" y="344" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#B91C1C">Reconstituer l'événement exige de joindre 3 tables à la lecture</text>
+  </g>
+
+  <!-- Transition Arrow -->
+  <line x1="400" y1="382" x2="400" y2="432" stroke="#0E7C7B" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <rect x="255" y="393" width="290" height="28" rx="14" fill="#CCFBF1"/>
+  <text x="400" y="412" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0E7C7B">Regroupement orienté accès</text>
+
+  <!-- BOTTOM CARD: Document Model -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="440" width="710" height="368" rx="12" fill="#FFFFFF" stroke="#0E7C7B" stroke-width="2.5"/>
+    <path d="M 45 452 Q 45 440 57 440 L 743 440 Q 755 440 755 452 L 755 482 L 45 482 Z" fill="#0E7C7B"/>
+    <text x="400" y="467" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Modèle document : agrégat JSON / BSON auto-porteur</text>
+
+    <!-- JSON Code Panel -->
+    <rect x="68" y="502" width="415" height="284" rx="10" fill="#0F2537"/>
+    <text x="86" y="530" font-family="monospace" font-size="13" fill="#94A3B8">{</text>
+    <text x="104" y="553" font-family="monospace" font-size="13" fill="#5EEAD4">"_id": <tspan fill="#FFFFFF">"val_20260312_0001"</tspan>,</text>
+    <text x="104" y="576" font-family="monospace" font-size="13" fill="#5EEAD4">"terminalId": <tspan fill="#FFFFFF">"T-4521"</tspan>,</text>
+    <text x="104" y="599" font-family="monospace" font-size="13" fill="#5EEAD4">"ligne": <tspan fill="#FFFFFF">"T2"</tspan>,</text>
+    <text x="104" y="622" font-family="monospace" font-size="13" fill="#5EEAD4">"horodatage": <tspan fill="#FFFFFF">"2026-03-12T08:41:03Z"</tspan>,</text>
+    <text x="104" y="645" font-family="monospace" font-size="13" fill="#5EEAD4">"titre": <tspan fill="#94A3B8">{</tspan></text>
+    <text x="124" y="668" font-family="monospace" font-size="13" fill="#CCFBF1">"type": <tspan fill="#FFFFFF">"abonnement"</tspan>,</text>
+    <text x="124" y="691" font-family="monospace" font-size="13" fill="#CCFBF1">"userRef": <tspan fill="#FFFFFF">"USR_8f3a"</tspan></text>
+    <text x="104" y="714" font-family="monospace" font-size="13" fill="#94A3B8">},</text>
+    <text x="104" y="737" font-family="monospace" font-size="13" fill="#5EEAD4">"position": <tspan fill="#FFFFFF">{ "lat": 48.85, "lon": 2.35 }</tspan></text>
+    <text x="86" y="762" font-family="monospace" font-size="13" fill="#94A3B8">}</text>
+
+    <!-- Benefit Cards on Right -->
+    <rect x="502" y="502" width="232" height="84" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+    <text x="618" y="535" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0E7C7B">Lecture directe</text>
+    <text x="618" y="559" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#115E59">1 requête = 1 objet complet</text>
+    <text x="618" y="576" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#115E59">sans jointure coûteuse</text>
+
+    <rect x="502" y="602" width="232" height="84" rx="10" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+    <text x="618" y="635" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0E7C7B">Atomicité locale</text>
+    <text x="618" y="659" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#115E59">Écriture cohérente à l'échelle</text>
+    <text x="618" y="676" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#115E59">du document entier</text>
+
+    <rect x="502" y="702" width="232" height="84" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="618" y="735" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Schéma gouverné</text>
+    <text x="618" y="759" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#475569">Souplesse d'évolution +</text>
+    <text x="618" y="776" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#0F2537">JSON Schema validation</text>
+  </g>
+</svg>

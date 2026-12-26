@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-ref" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0E7C7B"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="50" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Intégrer (embedding) vs référencer</text>
+
+  <!-- LEFT COLUMN: Embedding -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="80" width="342" height="614" rx="12" fill="#FFFFFF" stroke="#0E7C7B" stroke-width="2"/>
+    <path d="M 45 92 Q 45 80 57 80 L 375 80 Q 387 80 387 92 L 387 128 L 45 128 Z" fill="#0E7C7B"/>
+    <text x="216" y="111" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF">Intégrer (Embedding)</text>
+
+    <text x="216" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2537">Cas : Commande + lignes de titres</text>
+
+    <!-- Single Document with Embedded Array -->
+    <rect x="65" y="172" width="302" height="292" rx="10" fill="#0F2537"/>
+    <text x="82" y="198" font-family="monospace" font-size="12" fill="#94A3B8">// Collection : commandes</text>
+    <text x="82" y="220" font-family="monospace" font-size="12.5" fill="#5EEAD4">"_id": <tspan fill="#FFFFFF">"cmd_9042"</tspan>,</text>
+    <text x="82" y="242" font-family="monospace" font-size="12.5" fill="#5EEAD4">"userRef": <tspan fill="#FFFFFF">"USR_8f3a"</tspan>,</text>
+    <text x="82" y="264" font-family="monospace" font-size="12.5" fill="#5EEAD4">"lignes": [</text>
+
+    <!-- Embedded Box 1 -->
+    <rect x="92" y="276" width="258" height="74" rx="6" fill="#134E4A" stroke="#2DD4BF" stroke-width="1.2"/>
+    <text x="104" y="300" font-family="monospace" font-size="12" fill="#CCFBF1">{ "titre": "Pass Mensuel",</text>
+    <text x="104" y="320" font-family="monospace" font-size="12" fill="#FFFFFF">  "zones": "1-3", "prix": 75 }</text>
+    <text x="104" y="340" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#5EEAD4">Sous-document imbriqué #1</text>
+
+    <!-- Embedded Box 2 -->
+    <rect x="92" y="360" width="258" height="68" rx="6" fill="#134E4A" stroke="#2DD4BF" stroke-width="1.2"/>
+    <text x="104" y="384" font-family="monospace" font-size="12" fill="#CCFBF1">{ "titre": "Parking Relais",</text>
+    <text x="104" y="404" font-family="monospace" font-size="12" fill="#FFFFFF">  "prix": 15 }</text>
+    <text x="82" y="448" font-family="monospace" font-size="12.5" fill="#5EEAD4">]</text>
+
+    <!-- Pros -->
+    <rect x="65" y="482" width="302" height="88" rx="8" fill="#F0FDFA"/>
+    <rect x="65" y="482" width="7" height="88" rx="3" fill="#0E7C7B"/>
+    <text x="86" y="508" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0E7C7B">Atouts (cardinalité 1:quelques)</text>
+    <text x="86" y="532" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#115E59">• Une seule lecture disque</text>
+    <text x="86" y="554" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#115E59">• Mise à jour atomique garantie</text>
+
+    <!-- Cons -->
+    <rect x="65" y="584" width="302" height="90" rx="8" fill="#FEF2F2"/>
+    <rect x="65" y="584" width="7" height="90" rx="3" fill="#EF4444"/>
+    <text x="86" y="610" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#DC2626">Limites</text>
+    <text x="86" y="634" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#7F1D1D">• Duplication si donnée partagée</text>
+    <text x="86" y="656" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#B91C1C">• Limite MongoDB : 16 Mo / doc</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Referencing -->
+  <g filter="url(#shadow)">
+    <rect x="413" y="80" width="342" height="614" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 413 92 Q 413 80 425 80 L 743 80 Q 755 80 755 92 L 755 128 L 413 128 Z" fill="#0F2537"/>
+    <text x="584" y="111" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="700" fill="#FFFFFF">Référencer</text>
+
+    <text x="584" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2537">Cas : Usager + validations (1:N massif)</text>
+
+    <!-- Doc 1: Usager -->
+    <rect x="433" y="172" width="302" height="106" rx="10" fill="#0F2537"/>
+    <text x="450" y="196" font-family="monospace" font-size="12" fill="#94A3B8">// Collection : usagers</text>
+    <text x="450" y="220" font-family="monospace" font-size="12.5" fill="#5EEAD4">"_id": <tspan fill="#FFFFFF" font-weight="700">"USR_8f3a"</tspan>,</text>
+    <text x="450" y="242" font-family="monospace" font-size="12.5" fill="#CBD5E1">"statut": "abonné_actif",</text>
+    <text x="450" y="263" font-family="monospace" font-size="12.5" fill="#CBD5E1">"tarif": "étudiant"</text>
+
+    <!-- Reference Arrow -->
+    <line x1="584" y1="334" x2="584" y2="284" stroke="#0E7C7B" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow-ref)"/>
+    <rect x="479" y="294" width="210" height="26" rx="13" fill="#CCFBF1"/>
+    <text x="584" y="311" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0E7C7B">Pointe vers _id ("USR_8f3a")</text>
+
+    <!-- Doc 2: Validations -->
+    <rect x="433" y="336" width="302" height="128" rx="10" fill="#334155"/>
+    <text x="450" y="360" font-family="monospace" font-size="12" fill="#CBD5E1">// Collection : validations</text>
+    <text x="450" y="384" font-family="monospace" font-size="12.5" fill="#FFFFFF">"_id": "val_20260312_0001",</text>
+    <rect x="446" y="394" width="235" height="24" rx="4" fill="#0E7C7B"/>
+    <text x="454" y="411" font-family="monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">"userRef": "USR_8f3a",</text>
+    <text x="450" y="438" font-family="monospace" font-size="12.5" fill="#E2E8F0">"ligne": "T2", "terminal": "T-4521"</text>
+    <text x="450" y="456" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94A3B8">(+ des milliers d'événements par an)</text>
+
+    <!-- Pros -->
+    <rect x="433" y="482" width="302" height="88" rx="8" fill="#F0FDFA"/>
+    <rect x="433" y="482" width="7" height="88" rx="3" fill="#0E7C7B"/>
+    <text x="454" y="508" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0E7C7B">Atouts (flux non bornés / N:M)</text>
+    <text x="454" y="532" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#115E59">• Zéro duplication du profil</text>
+    <text x="454" y="554" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#115E59">• Facilite l'effacement RGPD</text>
+
+    <!-- Cons -->
+    <rect x="433" y="584" width="302" height="90" rx="8" fill="#FEF2F2"/>
+    <rect x="433" y="584" width="7" height="90" rx="3" fill="#EF4444"/>
+    <text x="454" y="610" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#DC2626">Limites</text>
+    <text x="454" y="634" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#7F1D1D">• Exige 2 lectures applicatives</text>
+    <text x="454" y="656" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#7F1D1D">• Agrégation $lookup plus coûteuse</text>
+  </g>
+
+  <!-- Golden Rule Footer -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="714" width="710" height="96" rx="12" fill="#0F2537"/>
+    <rect x="45" y="714" width="710" height="8" rx="4" fill="#0E7C7B"/>
+    <text x="400" y="754" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Règle d'or : « Ce qui est lu ensemble est stocké ensemble. »</text>
+    <text x="400" y="784" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#CCFBF1">Intégrer les sous-ensembles bornés ; référencer les entités partagées ou volumineuses.</text>
+  </g>
+</svg>
