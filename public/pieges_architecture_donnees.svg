@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="52" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Pièges classiques sur le terrain</text>
+
+  <!-- Warning Card 1 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="84" width="670" height="88" rx="12" fill="#FFFFFF"/>
+    <rect x="65" y="84" width="10" height="88" rx="4" fill="#EF4444"/>
+    <circle cx="118" cy="128" r="22" fill="#FEE2E2"/>
+    <text x="118" y="136" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#DC2626">!</text>
+    <text x="160" y="121" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Céder à l'effet de mode</text>
+    <text x="160" y="148" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Choisir du NoSQL alors que les données sont très relationnelles</text>
+  </g>
+
+  <!-- Warning Card 2 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="190" width="670" height="88" rx="12" fill="#FFFFFF"/>
+    <rect x="65" y="190" width="10" height="88" rx="4" fill="#EF4444"/>
+    <circle cx="118" cy="234" r="22" fill="#FEE2E2"/>
+    <text x="118" y="242" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#DC2626">!</text>
+    <text x="160" y="227" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Négliger la clé de partition</text>
+    <text x="160" y="254" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Création de points chauds saturant un seul nœud du cluster</text>
+  </g>
+
+  <!-- Warning Card 3 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="296" width="670" height="88" rx="12" fill="#FFFFFF"/>
+    <rect x="65" y="296" width="10" height="88" rx="4" fill="#EF4444"/>
+    <circle cx="118" cy="340" r="22" fill="#FEE2E2"/>
+    <text x="118" y="348" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#DC2626">!</text>
+    <text x="160" y="333" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Data Lake sans catalogue</text>
+    <text x="160" y="360" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Accumulation inexploitable menant au marécage (Data Swamp)</text>
+  </g>
+
+  <!-- Warning Card 4 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="402" width="670" height="88" rx="12" fill="#FFFFFF"/>
+    <rect x="65" y="402" width="10" height="88" rx="4" fill="#EF4444"/>
+    <circle cx="118" cy="446" r="22" fill="#FEE2E2"/>
+    <text x="118" y="454" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#DC2626">!</text>
+    <text x="160" y="439" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Empiler les technologies</text>
+    <text x="160" y="466" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Multiplier les briques sans les compétences pour les exploiter</text>
+  </g>
+
+  <!-- Warning Card 5 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="508" width="670" height="88" rx="12" fill="#FFFFFF"/>
+    <rect x="65" y="508" width="10" height="88" rx="4" fill="#EF4444"/>
+    <circle cx="118" cy="552" r="22" fill="#FEE2E2"/>
+    <text x="118" y="560" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="800" fill="#DC2626">!</text>
+    <text x="160" y="545" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">Repousser la gouvernance</text>
+    <text x="160" y="572" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#475569">Attendre un incident ou un audit RGPD pour cadrer les accès</text>
+  </g>
+
+  <!-- Golden Rule Banner -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="632" width="670" height="162" rx="14" fill="#0E7C7B"/>
+    <rect x="295" y="650" width="210" height="30" rx="15" fill="#0F2537"/>
+    <text x="400" y="670" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1" fill="#FFFFFF">RÈGLE D'OR</text>
+    <text x="400" y="718" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">Commencer simple (ex. : PostgreSQL)</text>
+    <text x="400" y="752" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#CCFBF1">Ne faire évoluer l'architecture que lorsqu'un</text>
+    <text x="400" y="775" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" fill="#CCFBF1">besoin mesurable et avéré l'exige.</text>
+  </g>
+</svg>

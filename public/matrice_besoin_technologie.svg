@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="56" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Technologies et cas d'usage</text>
+
+  <!-- Row 1: SQL -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="96" width="340" height="80" rx="10" fill="#FFFFFF"/>
+    <rect x="55" y="96" width="8" height="80" rx="4" fill="#0F2537"/>
+    <text x="82" y="131" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0F2537">Transactions et cohérence</text>
+    <text x="82" y="156" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748B">Paiements, abonnements</text>
+  </g>
+  <line x1="400" y1="136" x2="452" y2="136" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="460" y="96" width="285" height="80" rx="10" fill="#0F2537"/>
+    <text x="602" y="131" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">SQL Relationnel</text>
+    <text x="602" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CBD5E1">PostgreSQL, Oracle</text>
+  </g>
+
+  <!-- Row 2: Document (schemaless) -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="198" width="340" height="80" rx="10" fill="#FFFFFF"/>
+    <rect x="55" y="198" width="8" height="80" rx="4" fill="#0E7C7B"/>
+    <text x="82" y="233" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0F2537">Données schemaless</text>
+    <text x="82" y="258" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748B">Validations, profils évolutifs</text>
+  </g>
+  <line x1="400" y1="238" x2="452" y2="238" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="460" y="198" width="285" height="80" rx="10" fill="#0E7C7B"/>
+    <text x="602" y="233" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">NoSQL Document</text>
+    <text x="602" y="258" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CCFBF1">MongoDB</text>
+  </g>
+
+  <!-- Row 3: Key-Value -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="300" width="340" height="80" rx="10" fill="#FFFFFF"/>
+    <rect x="55" y="300" width="8" height="80" rx="4" fill="#0E7C7B"/>
+    <text x="82" y="335" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0F2537">Cache et faible latence</text>
+    <text x="82" y="360" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748B">Horaires en temps réel, sessions</text>
+  </g>
+  <line x1="400" y1="340" x2="452" y2="340" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="460" y="300" width="285" height="80" rx="10" fill="#0E7C7B"/>
+    <text x="602" y="335" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">Clé-valeur</text>
+    <text x="602" y="360" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CCFBF1">Redis</text>
+  </g>
+
+  <!-- Row 4: Column (agrégation et séries temporelles) -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="402" width="340" height="80" rx="10" fill="#FFFFFF"/>
+    <rect x="55" y="402" width="8" height="80" rx="4" fill="#4A6B82"/>
+    <text x="82" y="434" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Agrégation et séries temporelles</text>
+    <text x="82" y="459" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748B">Capteurs et métriques en station</text>
+  </g>
+  <line x1="400" y1="442" x2="452" y2="442" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="460" y="402" width="285" height="80" rx="10" fill="#4A6B82"/>
+    <text x="602" y="437" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">Orienté colonne</text>
+    <text x="602" y="462" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#E2E8F0">Cassandra</text>
+  </g>
+
+  <!-- Row 5: Graph -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="504" width="340" height="80" rx="10" fill="#FFFFFF"/>
+    <rect x="55" y="504" width="8" height="80" rx="4" fill="#4A6B82"/>
+    <text x="82" y="539" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0F2537">Relations complexes</text>
+    <text x="82" y="564" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748B">Réseau, détection de fraude</text>
+  </g>
+  <line x1="400" y1="544" x2="452" y2="544" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="460" y="504" width="285" height="80" rx="10" fill="#4A6B82"/>
+    <text x="602" y="539" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">Graphe</text>
+    <text x="602" y="564" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#E2E8F0">Neo4j</text>
+  </g>
+
+  <!-- Row 6: Stockage objet -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="606" width="340" height="80" rx="10" fill="#FFFFFF"/>
+    <rect x="55" y="606" width="8" height="80" rx="4" fill="#0F2537"/>
+    <text x="82" y="641" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0F2537">Fichiers et données brutes</text>
+    <text x="82" y="666" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#64748B">Archives multi-formats, images</text>
+  </g>
+  <line x1="400" y1="646" x2="452" y2="646" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="460" y="606" width="285" height="80" rx="10" fill="#0F2537"/>
+    <text x="602" y="641" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17.5" font-weight="700" fill="#FFFFFF">Stockage objet</text>
+    <text x="602" y="666" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CBD5E1">S3, MinIO</text>
+  </g>
+
+  <!-- Footer -->
+  <g filter="url(#shadow)">
+    <rect x="55" y="718" width="690" height="82" rx="12" fill="#FFFFFF"/>
+    <rect x="55" y="718" width="690" height="8" rx="4" fill="#EF4444"/>
+    <text x="400" y="756" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0F2537">Attention aux coûts cachés</text>
+    <text x="400" y="782" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Chaque brique supplémentaire alourdit l'exploitation et la gouvernance.</text>
+  </g>
+</svg>

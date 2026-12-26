@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="52" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Du besoin au choix de stockage</text>
+
+  <!-- Root Box -->
+  <g filter="url(#shadow)">
+    <rect x="170" y="78" width="460" height="76" rx="12" fill="#0F2537"/>
+    <text x="400" y="112" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Qualification du besoin</text>
+    <text x="400" y="138" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#CBD5E1">Nature • Accès • Volumétrie • Cohérence</text>
+  </g>
+
+  <!-- Vertical Spine -->
+  <path d="M 90 116 L 170 116 M 90 116 L 90 700" stroke="#4A6B82" stroke-width="3" fill="none"/>
+
+  <!-- Branch 1 -->
+  <line x1="90" y1="220" x2="128" y2="220" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="135" y="182" width="295" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="282" y="215" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0F2537">Transactions ACID</text>
+    <text x="282" y="239" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#475569">Schéma fixe et jointures</text>
+  </g>
+  <line x1="430" y1="220" x2="478" y2="220" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="485" y="182" width="265" height="76" rx="10" fill="#0F2537"/>
+    <text x="617" y="215" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Relationnel (SQL)</text>
+    <text x="617" y="239" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#94A3B8">PostgreSQL, Oracle, MariaDB</text>
+  </g>
+
+  <!-- Branch 2 -->
+  <line x1="90" y1="340" x2="128" y2="340" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="135" y="302" width="295" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="282" y="335" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0F2537">Données semi-structurées</text>
+    <text x="282" y="359" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#475569">Objets JSON évolutifs</text>
+  </g>
+  <line x1="430" y1="340" x2="478" y2="340" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="485" y="302" width="265" height="76" rx="10" fill="#0E7C7B"/>
+    <text x="617" y="335" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">NoSQL Document</text>
+    <text x="617" y="359" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#CCFBF1">MongoDB</text>
+  </g>
+
+  <!-- Branch 3 -->
+  <line x1="90" y1="460" x2="128" y2="460" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="135" y="422" width="295" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="282" y="455" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0F2537">Latence ultra-faible</text>
+    <text x="282" y="479" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#475569">Accès direct par identifiant</text>
+  </g>
+  <line x1="430" y1="460" x2="478" y2="460" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="485" y="422" width="265" height="76" rx="10" fill="#0E7C7B"/>
+    <text x="617" y="455" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Clé-valeur</text>
+    <text x="617" y="479" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#CCFBF1">Redis, Valkey</text>
+  </g>
+
+  <!-- Branch 4 -->
+  <line x1="90" y1="580" x2="128" y2="580" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="135" y="542" width="295" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="282" y="575" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0F2537">Flux massifs / IoT</text>
+    <text x="282" y="599" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#475569">Séries temporelles ou graphes</text>
+  </g>
+  <line x1="430" y1="580" x2="478" y2="580" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="485" y="542" width="265" height="76" rx="10" fill="#4A6B82"/>
+    <text x="617" y="575" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Colonne / Graphe</text>
+    <text x="617" y="599" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#E2E8F0">Cassandra, Neo4j</text>
+  </g>
+
+  <!-- Branch 5 -->
+  <line x1="90" y1="700" x2="128" y2="700" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="135" y="662" width="295" height="76" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="282" y="695" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#0F2537">Données brutes et fichiers</text>
+    <text x="282" y="719" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#475569">Multi-formats à grande échelle</text>
+  </g>
+  <line x1="430" y1="700" x2="478" y2="700" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+  <g filter="url(#shadow)">
+    <rect x="485" y="662" width="265" height="76" rx="10" fill="#4A6B82"/>
+    <text x="617" y="695" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">Stockage objet</text>
+    <text x="617" y="719" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="14" fill="#E2E8F0">Data Lake (S3, ADLS)</text>
+  </g>
+
+  <!-- Governance Footer -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="764" width="660" height="50" rx="10" fill="#FFFFFF"/>
+    <rect x="90" y="764" width="660" height="8" rx="4" fill="#0F2537"/>
+    <text x="420" y="798" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0F2537">Socle transversal : Gouvernance • Sécurité • Rétention • Souveraineté</text>
+  </g>
+</svg>
