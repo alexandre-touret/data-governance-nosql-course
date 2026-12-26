@@ -13,7 +13,7 @@
 
   <!-- Title -->
   <text x="400" y="50" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Gouvernance appliquée au NoSQL</text>
-  <text x="400" y="78" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#475569">Anticiper les angles morts dès la conception</text>
+  <text x="400" y="78" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#475569">Principaux risques et solutions dès la conception</text>
 
   <!-- ROW 1: Schema Drift -> Schema Validation -->
   <g filter="url(#shadow)">

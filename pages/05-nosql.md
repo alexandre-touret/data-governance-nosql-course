@@ -146,11 +146,11 @@ backgroundSize: contain
 class: "text-xs leading-snug [&_td]:py-1.5 [&_th]:py-1.5"
 ---
 
-## Gouvernance et NoSQL : les angles morts
+## Gouvernance et NoSQL : points d'attention
 
-La souplesse du modèle document exige des garde-fous explicites :
+La souplesse du modèle document implique d'appliquer certaines bonnes pratiques :
 
-| **Risque** | **Pourquoi ?** | **Parade** |
+| **Risque** | **Pourquoi ?** | **Solution** |
 |---|---|---|
 | **Dérive du schéma** | Chaque équipe écrit librement ses champs | *Schema validation*, contrats de données |
 | **Duplication** | Données dénormalisées entre collections | Cartographier les copies, *lineage* |
