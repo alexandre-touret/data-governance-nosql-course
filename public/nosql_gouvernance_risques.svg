@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0E7C7B"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="50" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Gouvernance appliquée au NoSQL</text>
+  <text x="400" y="78" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#475569">Anticiper les angles morts dès la conception</text>
+
+  <!-- ROW 1: Schema Drift -> Schema Validation -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="104" width="310" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="45" y="104" width="9" height="122" rx="4" fill="#EF4444"/>
+    <circle cx="88" cy="144" r="18" fill="#FEE2E2"/>
+    <text x="88" y="151" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800" fill="#DC2626">!</text>
+    <text x="118" y="148" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Dérive du schéma</text>
+    <text x="68" y="182" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Écritures hétérogènes selon</text>
+    <text x="68" y="203" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">les versions applicatives</text>
+  </g>
+  <line x1="362" y1="165" x2="408" y2="165" stroke="#0E7C7B" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <g filter="url(#shadow)">
+    <rect x="418" y="104" width="337" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="418" y="104" width="9" height="122" rx="4" fill="#0E7C7B"/>
+    <rect x="442" y="124" width="136" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="510" y="140" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0E7C7B">QUALITÉ À LA SOURCE</text>
+    <text x="442" y="174" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Validation de schéma</text>
+    <text x="442" y="201" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">JSON Schema + contrats de données</text>
+  </g>
+
+  <!-- ROW 2: Duplication -> Lineage -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="246" width="310" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="45" y="246" width="9" height="122" rx="4" fill="#EF4444"/>
+    <circle cx="88" cy="286" r="18" fill="#FEE2E2"/>
+    <text x="88" y="293" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800" fill="#DC2626">!</text>
+    <text x="118" y="290" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Duplication dispersée</text>
+    <text x="68" y="324" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Dénormalisation multipliant</text>
+    <text x="68" y="345" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">les copies non synchronisées</text>
+  </g>
+  <line x1="362" y1="307" x2="408" y2="307" stroke="#0E7C7B" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <g filter="url(#shadow)">
+    <rect x="418" y="246" width="337" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="418" y="246" width="9" height="122" rx="4" fill="#0E7C7B"/>
+    <rect x="442" y="266" width="136" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="510" y="282" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0E7C7B">TRAÇABILITÉ</text>
+    <text x="442" y="316" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Catalogue et lineage</text>
+    <text x="442" y="343" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Cartographie des flux et référentiel</text>
+  </g>
+
+  <!-- ROW 3: GDPR Erasure -> Pseudonymization & Registry -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="388" width="310" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="45" y="388" width="9" height="122" rx="4" fill="#EF4444"/>
+    <circle cx="88" cy="428" r="18" fill="#FEE2E2"/>
+    <text x="88" y="435" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800" fill="#DC2626">!</text>
+    <text x="118" y="432" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Effacement RGPD</text>
+    <text x="68" y="466" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Données personnelles imbriquées</text>
+    <text x="68" y="487" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">dans des millions de documents</text>
+  </g>
+  <line x1="362" y1="449" x2="408" y2="449" stroke="#0E7C7B" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <g filter="url(#shadow)">
+    <rect x="418" y="388" width="337" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="418" y="388" width="9" height="122" rx="4" fill="#0E7C7B"/>
+    <rect x="442" y="408" width="136" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="510" y="424" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0E7C7B">PRIVACY BY DESIGN</text>
+    <text x="442" y="458" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Référence et rétention</text>
+    <text x="442" y="485" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Pseudonyme (USR_8f3a), index TTL</text>
+  </g>
+
+  <!-- ROW 4: Default Security -> RBAC & Encryption -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="530" width="310" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="45" y="530" width="9" height="122" rx="4" fill="#EF4444"/>
+    <circle cx="88" cy="570" r="18" fill="#FEE2E2"/>
+    <text x="88" y="577" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800" fill="#DC2626">!</text>
+    <text x="118" y="574" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">Exposition réseau</text>
+    <text x="68" y="608" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Ports ouverts, comptes partagés</text>
+    <text x="68" y="629" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">ou absence de chiffrement</text>
+  </g>
+  <line x1="362" y1="591" x2="408" y2="591" stroke="#0E7C7B" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <g filter="url(#shadow)">
+    <rect x="418" y="530" width="337" height="122" rx="12" fill="#FFFFFF"/>
+    <rect x="418" y="530" width="9" height="122" rx="4" fill="#0E7C7B"/>
+    <rect x="442" y="550" width="136" height="24" rx="12" fill="#CCFBF1"/>
+    <text x="510" y="566" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0E7C7B">SÉCURITÉ D'ACCÈS</text>
+    <text x="442" y="600" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">RBAC et chiffrement</text>
+    <text x="442" y="627" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Moindre privilège, TLS et réseau isolé</text>
+  </g>
+
+  <!-- Synthesis Footer Banner -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="678" width="710" height="132" rx="14" fill="#0F2537"/>
+    <rect x="275" y="694" width="250" height="28" rx="14" fill="#0E7C7B"/>
+    <text x="400" y="713" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">RESPONSABILITÉ DÉPLACÉE</text>
+    <text x="400" y="754" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">Le NoSQL déplace le garant du schéma</text>
+    <text x="400" y="784" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" fill="#CCFBF1">du moteur de base de données vers l'application et la gouvernance.</text>
+  </g>
+</svg>

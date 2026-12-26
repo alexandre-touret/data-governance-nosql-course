@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0E7C7B"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="50" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">MongoDB : agrégation et distribution</text>
+
+  <!-- TOP PANEL: MongoDB Compass Aggregation UI -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="76" width="710" height="404" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <!-- Window Bar -->
+    <path d="M 45 88 Q 45 76 57 76 L 743 76 Q 755 76 755 88 L 755 120 L 45 120 Z" fill="#0F2537"/>
+    <circle cx="72" cy="98" r="6" fill="#EF4444"/>
+    <circle cx="92" cy="98" r="6" fill="#4A6B82"/>
+    <circle cx="112" cy="98" r="6" fill="#0E7C7B"/>
+    <text x="400" y="104" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">MongoDB Compass — transport.validations</text>
+
+    <!-- Tabs Bar -->
+    <rect x="46" y="120" width="708" height="38" fill="#F8FAFC"/>
+    <line x1="46" y1="158" x2="754" y2="158" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="110" y="144" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">Documents</text>
+    <text x="235" y="144" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#0E7C7B">Aggregations</text>
+    <line x1="182" y1="157" x2="288" y2="157" stroke="#0E7C7B" stroke-width="3"/>
+    <text x="370" y="144" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">Indexes (3)</text>
+    <text x="505" y="144" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#64748B">Validation JSON</text>
+
+    <!-- Stage 1: $match -->
+    <rect x="65" y="178" width="198" height="206" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="65" y="178" width="198" height="34" rx="8" fill="#4A6B82"/>
+    <text x="164" y="200" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#FFFFFF">1. $match</text>
+    <rect x="79" y="226" width="170" height="68" rx="6" fill="#0F2537"/>
+    <text x="90" y="249" font-family="monospace" font-size="11.5" fill="#5EEAD4">ts: { $gte:</text>
+    <text x="90" y="268" font-family="monospace" font-size="11.5" fill="#FFFFFF">  "2026-03-12"</text>
+    <text x="90" y="285" font-family="monospace" font-size="11.5" fill="#5EEAD4">}</text>
+    <rect x="85" y="308" width="158" height="26" rx="13" fill="#CCFBF1"/>
+    <text x="164" y="325" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0E7C7B">Index IXSCAN actif</text>
+    <text x="164" y="362" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#475569">159 960 docs filtrés</text>
+
+    <line x1="265" y1="281" x2="290" y2="281" stroke="#0E7C7B" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+
+    <!-- Stage 2: $group -->
+    <rect x="295" y="178" width="198" height="206" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="295" y="178" width="198" height="34" rx="8" fill="#0E7C7B"/>
+    <text x="394" y="200" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#FFFFFF">2. $group</text>
+    <rect x="309" y="226" width="170" height="68" rx="6" fill="#0F2537"/>
+    <text x="320" y="250" font-family="monospace" font-size="11.5" fill="#5EEAD4">_id: <tspan fill="#FFFFFF">"$ligne"</tspan>,</text>
+    <text x="320" y="274" font-family="monospace" font-size="11.5" fill="#5EEAD4">total: <tspan fill="#FFFFFF">{ $sum: 1 }</tspan></text>
+    <text x="394" y="326" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#0F2537">Regroupement métier</text>
+    <text x="394" y="352" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#475569">Calcul côté serveur</text>
+
+    <line x1="495" y1="281" x2="520" y2="281" stroke="#0E7C7B" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+
+    <!-- Stage 3: Output Preview -->
+    <rect x="525" y="178" width="210" height="206" rx="10" fill="#FFFFFF" stroke="#0E7C7B" stroke-width="2"/>
+    <rect x="525" y="178" width="210" height="34" rx="8" fill="#0F2537"/>
+    <text x="630" y="200" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Fréquentation</text>
+
+    <!-- Bar 1 -->
+    <text x="542" y="246" font-family="monospace" font-size="13" font-weight="700" fill="#0F2537">M1</text>
+    <rect x="576" y="233" width="96" height="18" rx="4" fill="#0E7C7B"/>
+    <text x="720" y="247" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#0F2537">92k</text>
+
+    <!-- Bar 2 -->
+    <text x="542" y="288" font-family="monospace" font-size="13" font-weight="700" fill="#0F2537">T2</text>
+    <rect x="576" y="275" width="54" height="18" rx="4" fill="#4A6B82"/>
+    <text x="720" y="289" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#0F2537">48k</text>
+
+    <!-- Bar 3 -->
+    <text x="542" y="330" font-family="monospace" font-size="13" font-weight="700" fill="#0F2537">B9</text>
+    <rect x="576" y="317" width="26" height="18" rx="4" fill="#94A3B8"/>
+    <text x="720" y="331" text-anchor="end" font-family="monospace" font-size="12" font-weight="700" fill="#0F2537">19k</text>
+
+    <text x="630" y="366" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#0E7C7B" font-weight="600">3 documents en sortie</text>
+
+    <!-- Index Banner inside Compass -->
+    <rect x="65" y="402" width="670" height="58" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+    <text x="400" y="427" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2537">Index composé essentiel : { ligne: 1, ts: -1 }</text>
+    <text x="400" y="447" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#115E59">Sans index, MongoDB effectue un parcours complet coûteux (COLLSCAN).</text>
+  </g>
+
+  <!-- BOTTOM PANEL: Sharding + Replica Set Architecture -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="502" width="710" height="308" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 45 514 Q 45 502 57 502 L 743 502 Q 755 502 755 514 L 755 544 L 45 544 Z" fill="#0E7C7B"/>
+    <text x="400" y="529" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">Cluster distribué : clé de partition { terminalId, ts }</text>
+
+    <!-- Router mongos -->
+    <rect x="200" y="560" width="400" height="44" rx="22" fill="#0F2537"/>
+    <text x="400" y="587" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">Routeur mongos • Répartition équilibrée</text>
+
+    <!-- Arrows to Shards -->
+    <line x1="330" y1="604" x2="220" y2="638" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow-slate)"/>
+    <line x1="470" y1="604" x2="580" y2="638" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow-slate)"/>
+
+    <!-- Shard 1 -->
+    <rect x="65" y="642" width="310" height="116" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="220" y="668" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2537">Shard 1 (Replica Set A)</text>
+    <rect x="82" y="684" width="90" height="32" rx="6" fill="#0E7C7B"/>
+    <text x="127" y="705" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Primaire</text>
+    <rect x="179" y="684" width="86" height="32" rx="6" fill="#4A6B82"/>
+    <text x="222" y="705" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#FFFFFF">Secondaire</text>
+    <rect x="272" y="684" width="86" height="32" rx="6" fill="#4A6B82"/>
+    <text x="315" y="705" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#FFFFFF">Secondaire</text>
+    <text x="220" y="741" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#475569">Terminaux T-0001 à T-4999</text>
+
+    <!-- Shard 2 -->
+    <rect x="425" y="642" width="310" height="116" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="580" y="668" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2537">Shard 2 (Replica Set B)</text>
+    <rect x="442" y="684" width="90" height="32" rx="6" fill="#0E7C7B"/>
+    <text x="487" y="705" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Primaire</text>
+    <rect x="539" y="684" width="86" height="32" rx="6" fill="#4A6B82"/>
+    <text x="582" y="705" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#FFFFFF">Secondaire</text>
+    <rect x="632" y="684" width="86" height="32" rx="6" fill="#4A6B82"/>
+    <text x="675" y="705" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#FFFFFF">Secondaire</text>
+    <text x="580" y="741" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" fill="#475569">Terminaux T-5000 à T-9999</text>
+
+    <!-- Hot Spot Warning Note -->
+    <text x="400" y="788" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#DC2626">Une date seule en clé créerait un « point chaud » sur un unique shard</text>
+  </g>
+</svg>
