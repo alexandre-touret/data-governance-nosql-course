@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="50" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Deux logiques de flux : ETL vs ELT</text>
+
+  <!-- ================= LEFT COLUMN: ETL ================= -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="80" width="328" height="68" rx="12" fill="#0F2537"/>
+    <text x="212" y="111" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Approche ETL</text>
+    <text x="212" y="134" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CBD5E1">Entrepôts classiques • Avant stockage</text>
+  </g>
+
+  <!-- ETL Step 1: Extract -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="172" width="328" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="66" y="190" width="36" height="36" rx="8" fill="#E2E8F0"/>
+    <text x="84" y="215" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="#0F2537">E</text>
+    <text x="118" y="208" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">1. Extract</text>
+    <text x="118" y="233" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Lecture des bases sources</text>
+  </g>
+  <line x1="212" y1="260" x2="212" y2="290" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- ETL Step 2: Transform -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="296" width="328" height="108" rx="10" fill="#0E7C7B"/>
+    <rect x="66" y="320" width="36" height="36" rx="8" fill="#0F2537"/>
+    <text x="84" y="345" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">T</text>
+    <text x="118" y="332" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">2. Transform</text>
+    <text x="118" y="357" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CCFBF1">Serveur dédié : nettoyage et</text>
+    <text x="118" y="378" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CCFBF1">mise au schéma avant écriture</text>
+  </g>
+  <line x1="212" y1="404" x2="212" y2="434" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- ETL Step 3: Load -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="440" width="328" height="108" rx="10" fill="#0F2537"/>
+    <rect x="66" y="464" width="36" height="36" rx="8" fill="#4A6B82"/>
+    <text x="84" y="489" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">L</text>
+    <text x="118" y="476" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">3. Load</text>
+    <text x="118" y="501" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CBD5E1">Entrepôt SQL : chargement de</text>
+    <text x="118" y="522" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CBD5E1">données propres et structurées</text>
+  </g>
+
+  <!-- ETL Summary -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="574" width="328" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="66" y="592" width="76" height="24" rx="6" fill="#CCFBF1"/>
+    <text x="104" y="609" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0E7C7B">ATOUT</text>
+    <text x="66" y="636" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#0F2537">Données qualifiées dès l'entrée,</text>
+    <text x="66" y="654" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">volume stocké maîtrisé</text>
+
+    <rect x="66" y="668" width="76" height="24" rx="6" fill="#FEE2E2"/>
+    <text x="104" y="685" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#DC2626">RISQUE</text>
+    <text x="152" y="685" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Rigide, goulot serveur</text>
+  </g>
+
+  <!-- Center Swap Indicator -->
+  <line x1="382" y1="350" x2="418" y2="494" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+  <line x1="382" y1="494" x2="418" y2="350" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>
+  <circle cx="400" cy="422" r="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="400" y="427" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F2537">⇄</text>
+
+  <!-- ================= RIGHT COLUMN: ELT ================= -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="80" width="328" height="68" rx="12" fill="#0E7C7B"/>
+    <text x="588" y="111" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Approche ELT</text>
+    <text x="588" y="134" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CCFBF1">Cloud et Data Lake • Dans la cible</text>
+  </g>
+
+  <!-- ELT Step 1: Extract -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="172" width="328" height="88" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="442" y="190" width="36" height="36" rx="8" fill="#E2E8F0"/>
+    <text x="460" y="215" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="#0F2537">E</text>
+    <text x="494" y="208" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F2537">1. Extract</text>
+    <text x="494" y="233" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Collecte multi-formats et flux</text>
+  </g>
+  <line x1="588" y1="260" x2="588" y2="290" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- ELT Step 2: Load -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="296" width="328" height="108" rx="10" fill="#4A6B82"/>
+    <rect x="442" y="320" width="36" height="36" rx="8" fill="#0F2537"/>
+    <text x="460" y="345" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">L</text>
+    <text x="494" y="332" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">2. Load</text>
+    <text x="494" y="357" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#E2E8F0">Stockage immédiat à l'état brut</text>
+    <text x="494" y="378" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#E2E8F0">dans le Data Lake ou le Cloud</text>
+  </g>
+  <line x1="588" y1="404" x2="588" y2="434" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- ELT Step 3: Transform -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="440" width="328" height="108" rx="10" fill="#0E7C7B"/>
+    <rect x="442" y="464" width="36" height="36" rx="8" fill="#0F2537"/>
+    <text x="460" y="489" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">T</text>
+    <text x="494" y="476" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF">3. Transform</text>
+    <text x="494" y="501" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CCFBF1">Calculs distribués à la demande</text>
+    <text x="494" y="522" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#CCFBF1">directement dans la cible</text>
+  </g>
+
+  <!-- ELT Summary -->
+  <g filter="url(#shadow)">
+    <rect x="424" y="574" width="328" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="442" y="592" width="76" height="24" rx="6" fill="#CCFBF1"/>
+    <text x="480" y="609" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0E7C7B">ATOUT</text>
+    <text x="442" y="636" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#0F2537">Grande agilité, données brutes</text>
+    <text x="442" y="654" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">conservées pour de futurs usages</text>
+
+    <rect x="442" y="668" width="76" height="24" rx="6" fill="#FEE2E2"/>
+    <text x="480" y="685" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#DC2626">RISQUE</text>
+    <text x="528" y="685" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Coût et conformité</text>
+  </g>
+
+  <!-- Governance Footer -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="740" width="704" height="68" rx="12" fill="#FFFFFF"/>
+    <rect x="48" y="740" width="704" height="8" rx="4" fill="#EF4444"/>
+    <text x="400" y="772" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F2537">Vigilance gouvernance en ELT</text>
+    <text x="400" y="794" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">Données brutes parfois personnelles : classifier et restreindre les accès dès le chargement.</text>
+  </g>
+</svg>

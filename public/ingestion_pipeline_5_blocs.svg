@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 840" width="800" height="840">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F2537" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4A6B82"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="840" rx="16" fill="#F4F7F9"/>
+
+  <!-- Title -->
+  <text x="400" y="48" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#0F2537">Architecture d'un pipeline de données</text>
+
+  <!-- Modes Pills -->
+  <g filter="url(#shadow)">
+    <rect x="95" y="70" width="290" height="40" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <circle cx="122" cy="90" r="7" fill="#0F2537"/>
+    <text x="248" y="95" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0F2537">Batch : lots planifiés</text>
+
+    <rect x="415" y="70" width="290" height="40" rx="20" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.5"/>
+    <circle cx="442" cy="90" r="7" fill="#0E7C7B"/>
+    <text x="568" y="95" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#0E7C7B">Streaming : flux continu</text>
+  </g>
+
+  <!-- Left Lineage Rail -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="132" width="56" height="584" rx="12" fill="#0F2537"/>
+    <text x="73" y="424" text-anchor="middle" transform="rotate(-90 73 424)" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.2" fill="#FFFFFF">TRAÇABILITÉ DE BOUT EN BOUT (LINEAGE)</text>
+  </g>
+  <!-- Lineage connector ticks -->
+  <g stroke="#4A6B82" stroke-width="2" stroke-dasharray="4,4">
+    <line x1="101" y1="175" x2="128" y2="175"/>
+    <line x1="101" y1="299" x2="128" y2="299"/>
+    <line x1="101" y1="423" x2="128" y2="423"/>
+    <line x1="101" y1="547" x2="128" y2="547"/>
+    <line x1="101" y1="671" x2="128" y2="671"/>
+  </g>
+
+  <!-- Step 1: Sources -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="132" width="355" height="86" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="130" y="132" width="9" height="86" rx="4" fill="#4A6B82"/>
+    <text x="156" y="169" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">1. Sources</text>
+    <text x="156" y="195" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Bases métiers, API, fichiers, capteurs</text>
+  </g>
+  <line x1="307" y1="218" x2="307" y2="248" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: Ingestion -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="256" width="355" height="86" rx="12" fill="#0F2537"/>
+    <text x="156" y="293" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">2. Ingestion</text>
+    <text x="156" y="319" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CBD5E1">Collecte en mode batch ou streaming</text>
+  </g>
+  <line x1="307" y1="342" x2="307" y2="372" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: Transformation -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="380" width="355" height="86" rx="12" fill="#0E7C7B"/>
+    <text x="156" y="417" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">3. Transformation</text>
+    <text x="156" y="443" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#CCFBF1">Nettoyage, formatage, pseudonymisation</text>
+  </g>
+  <line x1="307" y1="466" x2="307" y2="496" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: Stockage -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="504" width="355" height="86" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="130" y="504" width="9" height="86" rx="4" fill="#0F2537"/>
+    <text x="156" y="541" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">4. Stockage</text>
+    <text x="156" y="567" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Data lake, entrepôt SQL, base NoSQL</text>
+  </g>
+  <line x1="307" y1="590" x2="307" y2="620" stroke="#4A6B82" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Step 5: Consommation -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="628" width="355" height="88" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="130" y="628" width="9" height="88" rx="4" fill="#0E7C7B"/>
+    <text x="156" y="665" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0F2537">5. Consommation</text>
+    <text x="156" y="691" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#475569">Tableaux de bord BI, API métiers, IA</text>
+  </g>
+
+  <!-- Quality Gate Connectors -->
+  <line x1="485" y1="299" x2="526" y2="299" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 485 423 L 508 423 L 508 325 L 526 325" fill="none" stroke="#4A6B82" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Right Box 1: Contrôles qualité -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="248" width="222" height="118" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <path d="M 534 260 Q 534 248 546 248 L 744 248 Q 756 248 756 260 L 756 284 L 534 284 Z" fill="#4A6B82"/>
+    <text x="645" y="272" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#FFFFFF">Contrôles qualité</text>
+    <text x="645" y="314" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#0F2537" font-weight="600">Schéma, complétude,</text>
+    <text x="645" y="336" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">unicité et fraîcheur</text>
+  </g>
+
+  <!-- Rejections Arrow -->
+  <line x1="645" y1="366" x2="645" y2="416" stroke="#EF4444" stroke-width="3" marker-end="url(#arrow-red)"/>
+  <rect x="588" y="378" width="114" height="24" rx="12" fill="#FEE2E2"/>
+  <text x="645" y="395" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#DC2626">Anomalies</text>
+
+  <!-- Right Box 2: Quarantaine & Alertes -->
+  <g filter="url(#shadow)">
+    <rect x="534" y="424" width="222" height="158" rx="12" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <rect x="534" y="424" width="222" height="8" rx="4" fill="#EF4444"/>
+    <circle cx="572" cy="466" r="18" fill="#FEE2E2"/>
+    <text x="572" y="473" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800" fill="#DC2626">!</text>
+    <text x="600" y="472" font-family="Inter, system-ui, sans-serif" font-size="16.5" font-weight="700" fill="#0F2537">Quarantaine</text>
+    <text x="554" y="508" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">• Isolation des rejets</text>
+    <text x="554" y="532" font-family="Inter, system-ui, sans-serif" font-size="13.5" fill="#475569">• Alerte au Data Steward</text>
+    <text x="554" y="556" font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="600" fill="#B91C1C">• Correction et rejeu</text>
+  </g>
+
+  <!-- Footer -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="746" width="711" height="58" rx="10" fill="#FFFFFF"/>
+    <rect x="45" y="746" width="711" height="8" rx="4" fill="#0F2537"/>
+    <text x="400" y="784" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600" fill="#0F2537">Socle transversal : Contrats de données • Catalogue • Observabilité • Sécurité</text>
+  </g>
+</svg>

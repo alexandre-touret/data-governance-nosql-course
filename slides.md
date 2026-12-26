@@ -88,5 +88,9 @@ src: ./pages/05-nosql.md
 ---
 
 ---
+src: ./pages/06-ingestion.md
+---
+
+---
 src: ./pages/99-bibliography.md
 ---
