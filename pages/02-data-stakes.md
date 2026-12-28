@@ -18,7 +18,22 @@ image: /construction-project-monitoring.webp
 
 ---
 
+## Quels types de données sont collectés et utilisés par les entreprises ?
+
+<br/>
+
+- **Données métier** : lignes, horaires, tarifs, abonnements
+- **Données clients** : identité, titres de transport, historiques de voyages
+- **Données financières** : recettes, remboursements, fraude
+- **Données opérationnelles** : validations, fréquentation, état des terminaux
+- **Données techniques** : logs applicatifs, capteurs, traces des équipements
+- **Données de marché** : trafic concurrent, tendances de mobilité
+
+---
+
 ## Les enjeux métiers d'un réseau de transport
+
+<br/>
 
 | Enjeu | Exemple |
 |---|---|
@@ -30,16 +45,7 @@ image: /construction-project-monitoring.webp
 
 ---
 
-## Quels types de données sont collectés et utilisés par les entreprises ?
 
-- **Données métier** : lignes, horaires, tarifs, abonnements
-- **Données clients** : identité, titres de transport, historiques de voyages
-- **Données financières** : recettes, remboursements, fraude
-- **Données opérationnelles** : validations, fréquentation, état des terminaux
-- **Données techniques** : logs applicatifs, capteurs, traces des équipements
-- **Données de marché** : trafic concurrent, tendances de mobilité
-
----
 
 ## Exemple avec France Num : un portail pour aider les entreprises à exploiter leurs données[@FranceNum]
 
@@ -56,6 +62,8 @@ Source : [France Num - Guide sur la gestion, le traitement et l'analyse des donn
 
 ### Comparaison entre l'approche traditionnelle et l'entreprise pilotée par la donnée
 
+<br/>
+
 | Dimension | Approche traditionnelle | Entreprise pilotée par la donnée |
 | :--- | :--- | :--- |
 | **Prise de décision** | Basée sur l'intuition, l'expérience ou des bilans passés. | Basée sur des faits mesurés en temps réel et l'analyse prédictive. |
@@ -69,6 +77,8 @@ Source : [France Num - Guide sur la gestion, le traitement et l'analyse des donn
 ---
 
 ## Deux types de données utilisées par une société de transport : donnée métier / donnée technique
+
+<br/>
 
 | | **Donnée métier** | **Donnée technique** |
 |---|---|---|
@@ -86,6 +96,8 @@ backgroundSize: contain
 ---
 
 ## Données structurées, semi-structurées, non structurées
+
+<br/>
 
 - **Structurées** : tables (abonnements)
 - **Semi-structurées** : JSON (événements de validation), XML
