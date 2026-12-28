@@ -25,7 +25,7 @@ backgroundSize: contain
 layout: image-right
 image: /raci_1.jpeg
 backgroundSize: contain
-
+class: "text-s leading-snug [&_td]:py-1.5 [&_th]:py-1.5"
 ---
 
 ## Qui fait quoi ? Les rôles clés
@@ -51,6 +51,7 @@ backgroundSize: contain
 | Validations | Exploitation réseau | Analyste exploitation | Équipe données |
 | Capteurs stations | Maintenance | Référent technique | Équipe IoT |
 
+<!--
 ---
 layout: image-right
 image: /gouvernance_matrice_raci.svg
@@ -71,8 +72,7 @@ La matrice **RACI** clarifie le rôle de chaque acteur pour chaque processus de 
 
 > Une matrice RACI évite les zones grises lors d'un incident qualité ou d'un audit réglementaire.
 
-<!--
-Insister en vue du TD : chaque ligne d'une matrice RACI comporte obligatoirement un et un seul « A » (celui qui tranche et assume la responsabilité finale), tandis qu'il peut y avoir plusieurs « R » qui exécutent les actions techniques ou fonctionnelles.
+Note : Insister en vue du TD : chaque ligne d'une matrice RACI comporte obligatoirement un et un seul « A » (celui qui tranche et assume la responsabilité finale), tandis qu'il peut y avoir plusieurs « R » qui exécutent les actions techniques ou fonctionnelles.
 -->
 
 ---
@@ -96,6 +96,7 @@ backgroundSize: contain
 layout: image-right
 image: /donnee_propre_sale.jpeg
 backgroundSize: contain
+
 ---
 
 ## Qualité : qu'est-ce qu'une donnée _« propre »_ ou _« sale »_ ?
@@ -201,10 +202,12 @@ backgroundSize: contain
 **Notes** : Conséquence technique : savoir **retrouver et supprimer** toutes les données d'une personne dans **tous** les systèmes (y compris sauvegardes, data lake, caches) → c'est l'enjeu de l'Exercice 2 du TD.
 -->
 
+<!--
 ---
 layout: image-right
 image: /pyramide_ia_act.png
 backgroundSize: contain
+
 
 --- 
 
@@ -218,7 +221,7 @@ backgroundSize: contain
 - **Souveraineté** : cloud hors UE, lois extraterritoriales ; choix d'hébergement, de chiffrement, de clés (BYOK/HYOK)
 
 Exemple : la reconnaissance faciale dans les stations est un cas sensible. L'information voyageurs présente un risque minimal.
-
+-->
 <!--
 
 TODO voir si c'est pertinent 
