@@ -1,6 +1,5 @@
 # Atelier en groupe — Gouvernance de la donnée et bases de données NoSQL
 
-- **Public visé** : Élèves-ingénieurs BAC+4 (groupes de 3 à 4 étudiants)
 - **Format** : **Atelier participatif de 2h00** en 2 actes successifs, mêlant travail en autonomie, débats contradictoires et mises en situation
 - **Prérequis** : Support de cours (*Enjeux de la donnée*, *Gouvernance, qualité et sécurité*, *Technologies de stockage*, *NoSQL*, *Ingestion et pipelines*)
 
@@ -8,38 +7,20 @@
 
 ---
 
-# PARTIE 1 — SUJETS ÉTUDIANTS
 
----
-
-## Déroulé de la séance (2h00)
-
-| **Séquence** | **Durée** | **Format** |
-|---|---:|---|
-| **Acte 1 — Comité d'architecture** | **55 min** | Briefing (5 min) → Travail en sous-groupes sur support visuel (30 min) → Confrontation des choix en comité d'architecture (20 min) |
-| **Acte 2 — Cellule de crise qualité & RGPD** | **55 min** | Chasse aux anomalies en plénière sur l'extrait JSON (10 min) → Travail en sous-groupes (25 min) → Jeu de rôles et mise en commun (20 min) |
-| **Clôture** | **10 min** | Synthèse collective des messages clés du module |
-
----
-
-## Contexte général commun aux deux exercices
+## Contexte 
 
 Vous intervenez comme équipe d'architecture et de gouvernance des données auprès d'un **opérateur national de recharge pour véhicules électriques**.
 
 L'entreprise exploite aujourd'hui **4 000 bornes** avec un système historique monolithique adossé à une unique instance relationnelle sous-dimensionnée. Suite à une levée de fonds, elle doit passer à **30 000 points de charge** répartis en voirie, sur autoroute et dans des parkings souterrains (pour des clients particuliers ainsi que des flottes d'entreprises).
 
 La direction technique vous confie deux chantiers successifs :
-1. **Exercice 1 (55 min)** : définir la nouvelle architecture de stockage, arbitrer entre SQL, NoSQL et stockage objet, et concevoir le pipeline d'ingestion.
-2. **Exercice 2 (55 min)** : structurer la gouvernance des données face à un premier incident de production et à une mise en demeure RGPD.
+1. **Exercice 1** : définir la nouvelle architecture de stockage, arbitrer entre SQL, NoSQL et stockage objet, et concevoir le pipeline d'ingestion.
+2. **Exercice 2** : structurer la gouvernance des données face à un premier incident de production et à une mise en demeure RGPD.
 
 ---
 
-## Exercice 1 — Comité d'architecture : choix de stockage et pipeline d'ingestion (55 min)
-
-### Organisation du temps
-- **5 min** : lecture du contexte et clarification des contraintes.
-- **30 min en sous-groupes (sur tableau blanc, *paperboard* ou Excalidraw)** : qualification des six périmètres et conception des livrables.
-- **20 min en comité d'architecture** : deux groupes ayant retenu des approches différentes présentent leurs choix pendant 4 minutes chacun, puis la salle challenge les coûts d'exploitation et les cas limites.
+## Exercice 1 — Comité d'architecture : choix de stockage et pipeline d'ingestion 
 
 ### Cahier des charges et flux de données identifiés
 
@@ -141,12 +122,7 @@ flowchart TB
 
 ---
 
-## Exercice 2 — Cellule de crise : gouvernance, incident qualité et conformité RGPD (55 min)
-
-### Organisation du temps
-- **10 min en plénière interactive (« Chasse aux anomalies live »)** : inspection collective de l'extrait JSON projeté pour repérer les défauts de qualité et de sécurité.
-- **25 min en sous-groupes** : complétion de la grille d'attribution des rôles, définition des règles du pipeline et préparation de la réponse RGPD / sécurité.
-- **20 min de jeu de rôles et confrontation** : un groupe endosse le rôle du *DPO* face à la mise en demeure de Mme Dubois, la salle vérifie la conformité juridique et technique de la réponse et des droits d'accès.
+## Exercice 2 — Cellule de crise : gouvernance, incident qualité et conformité RGPD
 
 ### Contexte : six mois après la mise en production
 
